@@ -1,0 +1,287 @@
+SALISH SEA MARINE WEATHER BRIEFING - AT SEA (TEXT)
+
+== BUILT ==
+Fri 11 Dec 2026 20:04 PST (04:04Z). Built about 08:10 and 19:40 Pacific; check the issue time of each product below.
+Full page: https://fp-sea.github.io/salish-sea-briefing-live/
+
+== WARNINGS IN FORCE ==
+Small Craft Advisory until Sat 04:00: Coastal Waters From Cape Flattery To James Island 10 To 60 Nm; Coastal Waters From Cape Flattery To James Island Out 10 Nm; West Entrance U.S. Waters Strait Of Juan De Fuca
+
+== MODELS BY QUARTER: STRAIT OF JUAN DE FUCA ==
+kt; g = gust; direction from. Each model's strongest hourly wind in the quarter at any of the area's stations; NWS = the zone forecast's range (strongest zone). Ngt 0-6, Mor 6-12, Aft 12-18, Eve 18-24 Pacific. '-' = beyond the model's run.
+        Fr Eve    Sa Ngt    Sa Mor    Sa Aft
+HRRR    7g9 N     7g8 N     12 S      14g17 S
+RRFS    11g12 NW  12 N      5 SW      17g19 S
+REFS    12 NW     11 NW     11 S      16 S
+NWS     5–10      5–10      5–10      5–10
+        Sa Eve    Su Ngt    Su Mor    Su Aft
+HRRR    29g37 S   22g24 S   16g20 W   9g14 W
+RRFS    27g33 S   23g25 S   18g26 W   22g31 W
+REFS    26 SW     24 SW     17 W      15 SW
+NWS     15–20     15–20     5–15      5–15
+        Su Eve    Mo Ngt    Mo Mor    Mo Aft
+HRRR    -         -         -         -
+RRFS    22g32 W   21g29 SW  27g37 S   32g45 S
+REFS    21 SW     22 SW     -         -
+NWS     10–20     10–20     5–30      5–30
+
+== MODELS BY QUARTER: PUGET SOUND & ADMIRALTY INLET ==
+        Fr Eve    Sa Ngt    Sa Mor    Sa Aft
+HRRR    13g15 N   6g7 SE    11g13 S   16g17 S
+RRFS    12g13 N   10g11 NW  9 S       14g15 S
+REFS    9 NW      8 NW      11 S      14 S
+NWS     5         5         5–10      5–10
+        Sa Eve    Su Ngt    Su Mor    Su Aft
+HRRR    27g34 S   27g31 S   17g29 SW  7g10 N
+RRFS    20g26 S   23g28 S   13g17 S   20g28 SW
+REFS    22 S      23 S      16 S      12 S
+NWS     15–20     15–20     5–15      5–15
+        Su Eve    Mo Ngt    Mo Mor    Mo Aft
+HRRR    -         -         -         -
+RRFS    22g30 SW  23g31 SW  23g32 S   27g36 S
+REFS    21 S      21 S      -         -
+NWS     10–20     10–20     15–30     15–30
+
+== MODELS BY QUARTER: NORTHERN WATERS & SAN JUANS ==
+        Fr Eve    Sa Ngt    Sa Mor    Sa Aft
+HRRR    15g16 NW  11g12 NW  14g15 S   19g22 S
+RRFS    15g18 NW  12 NW     4 NW      18g19 SE
+REFS    16 NW     13 NW     12 S      16 S
+NWS     5–10      5–10      5–10      5–10
+        Sa Eve    Su Ngt    Su Mor    Su Aft
+HRRR    27g35 SE  30g36 S   18g20 S   15g18 NW
+RRFS    22g24 SE  25g32 S   20g24 S   16g18 E
+REFS    23 SE     26 S      20 S      12 E
+NWS     15–20     15–20     5–15      5–15
+        Su Eve    Mo Ngt    Mo Mor    Mo Aft
+HRRR    -         -         -         -
+RRFS    19g24 S   13g17 S   17g23 SE  27g38 S
+REFS    16 SE     15 E      -         -
+NWS     5–15      5–15      10–25     10–25
+
+== MODELS BY QUARTER: WASHINGTON COAST ==
+        Fr Eve    Sa Ngt    Sa Mor    Sa Aft
+HRRR    14g16 NW  13g14 NW  11 SW     20g22 S
+RRFS    14g15 N   12 NW     6g7 N     17g19 S
+REFS    16 NW     14 NW     11 SE     18 S
+NWS     5–20      5–20      5–20      5–20
+        Sa Eve    Su Ngt    Su Mor    Su Aft
+HRRR    27g33 S   22g33 W   16g25 NW  8 SE
+RRFS    25g32 S   23g28 SW  19g24 W   24g30 W
+REFS    26 SW     25 SW     16 NW     17 SW
+NWS     15–25     15–25     10–15     10–15
+        Su Eve    Mo Ngt    Mo Mor    Mo Aft
+HRRR    -         -         -         -
+RRFS    21g26 W   23g28 SW  28g35 S   31g41 S
+REFS    21 SW     21 SW     -         -
+NWS     15–20     15–20     20–30     20–30
+
+== AI DISCUSSION (EXPERIMENTAL; THE NWS FORECAST IS THE OFFICIAL ONE) ==
+A weakening convergence zone gives way to a rolling sequence of Pacific systems that will build seas and strengthen winds across the Salish Sea and Washington coast through early next week.
+Synoptic: The NWS Seattle discussion notes the current convergence zone is drifting south and losing steam tonight, leaving mostly dry and cooler conditions for Saturday. A new weather system begins moving into the region Saturday night, with moisture continuing to stream in through Sunday as snow levels slowly rise. The warm front lifts northward Sunday night into Monday, followed by a cold front that quickly traverses the area late Monday night into early Tuesday, bringing heavier rain and mountain snow. A brief dry break is possible Monday before another round of rain and breezy winds arrives Monday night into Tuesday, with an active pattern continuing through the end of the week as multiple systems approach.
+Regional: The pressure field reflects this transition: the latest gradient along the Strait axis shows a -0.5 mb difference between buoy 46087 and Port Townsend, estimated from the pressure difference to drive about 5 kt from the east, while the Puget Sound axis shows a -0.7 mb difference between Port Townsend and Tacoma, estimated at roughly 7 kt from the south. These weak southerly and easterly gradients indicate the post-frontal pressure pattern is settling after the convergence zone's passage. As the next system approaches Saturday night, the coastal high will build offshore, reversing the gradient to push stronger westerlies through the Strait and increase southerlies in the Sound.
+Mesoscale: Terrain steering remains dominant as the gap flow in the Strait of Juan de Fuca responds directly to the along-channel pressure difference rather than the large-scale geostrophic wind. In Puget Sound, channelling forces the flow to align with the basin axis, while a positive coastal-to-inland pressure gradient behind the cold front drives westerly marine push through the Strait. Over the water, cool low temperatures and light winds tonight favor fog development, but stability will increase Saturday night as stronger onshore flow advects warmer, moister air over the relatively warm sea surface.
+Local, Puget Sound: The zone forecast calls for SE winds around 5 kt tonight veering to S after midnight, easing to S around 5 kt Saturday. Winds strengthen to S 15–20 kt Saturday night and remain at S 15–20 kt Monday, with the strongest gusts expected as the next system passes.
+Local, Strait of Juan de Fuca: NE winds around 5 kt tonight veer to SE after midnight, shifting to S 5–10 kt Saturday. The gradient tightens Saturday night to S 15–20 kt, with conditions peaking Monday afternoon when S winds rise to 25–30 kt.
+Local, Northern inland waters: NW winds around 5 kt tonight veer to E late, settling at SE 5–10 kt Saturday. Winds increase to SE 15–20 kt Saturday night and peak Monday afternoon with SE 20–25 kt and gusts up to 35 kt as the frontal system moves through.
+Local, Washington coast: Small craft advisories remain in effect through late tonight for coastal waters out to 60 nm, with seas 9–11 ft easing to 6–8 ft Saturday. Seas build again Sunday night into Monday, reaching 11–13 ft nearshore and 12–14 ft between 10–60 nm offshore. The offshore outlook (60–250 nm) shows seas building from 7–9 ft Saturday to 11–15 ft Monday, with gale-force winds possible Tuesday night as the next Pacific system approaches.
+Next days, Tonight: Convergence zone dissipates; light winds and fog develop over cool waters
+Next days, Saturday: Mostly dry and cooler; weak southerly and easterly gradients persist
+Next days, Saturday night–Sunday: Next system arrives; moisture streams in, snow levels rise above pass level
+Next days, Sunday night–Monday: Warm front lifts north; brief dry period as pressure settles
+Next days, Monday night–Tuesday: Cold front traverses; significant rain/snow and peak winds overnight into Tuesday
+Next days, Wednesday–End of week: Series of systems move through; active weather and moderate risk for heavy precipitation continue through the 21st
+Watch: The pressure difference along the Strait axis shifting from negative to positive, which would signal the marine push arriving behind the cold front. A sustained wind shift at Port Townsend or West Point from easterly to westerly, accompanied by a rapid pressure rise, would confirm frontal passage. On the coast, offshore seas building past 10 feet and lengthening period would indicate the distant low's swell is arriving ahead of the local wind field.
+
+== OBSERVED NOW ==
+Strait gradient (Neah Bay − Port Townsend): -0.5 hPa at Fri 18:50 (near zero: no push either way)
+Sound gradient (Port Townsend − Tacoma): -0.7 hPa at Fri 18:52 (about 7 kt from the S by the 10 kt per hPa rule; an estimate)
+Neah Bay / Buoy JA: 4 g8 kt NE at 19:00; strongest in 24 h 18 kt
+Ediz Hook / Port Angeles: 7 g10 kt SW at 18:36; strongest in 24 h 16 kt
+New Dungeness: 8 g10 kt N at 19:10; strongest in 24 h 25 kt
+Smith Island: 8 g10 kt E at 19:10; strongest in 24 h 28 kt
+Port Townsend: 3 g5 kt SW at 18:54; strongest in 24 h 14 kt
+Point Wells: 8 kt E at 18:50; strongest in 24 h 14 kt
+West Point: 5 g8 kt E at 19:10; strongest in 24 h 16 kt
+Tacoma Met: 2 g5 kt SW at 18:54; strongest in 24 h 16 kt
+Friday Harbor: 0 g1 kt W at 18:36; strongest in 24 h 16 kt
+Bellingham Bay: 10 g10 kt S at 18:50; strongest in 24 h 18 kt
+Halibut Bank: 12 g14 kt NW at 19:00; strongest in 24 h 21 kt
+La Push: 8 g18 kt at 17:51; strongest in 24 h 18 kt
+Destruction Island: 6 g6 kt at 19:00; strongest in 24 h 32 kt
+Cape Elizabeth: 16 g23 kt NW at 19:10; strongest in 24 h 23 kt
+
+== THE WEEK'S SYSTEMS ==
+Fri 18:00–Sat 06:00: Puget Sound convergence zone (moderate). The NWS expects the convergence zone to slowly drift south and dissipate tonight, producing 2-4 inches of additional snow at Snoqualmie Pass. (AFD)
+Sat 18:00–Mon 06:00: Deep surface trough (strong). The NWS expects the next system to move through Saturday night into Monday, bringing moisture streaming in, significant mountain snow, and increased winds. (AFD)
+Sun 18:00–Mon 06:00: Warm front passage (moderate). The NWS expects the warm front to lift north Sunday night into Monday, leaving western Washington relatively dry. (AFD)
+Mon 18:00–Tue 06:00: Strong cold front (strong). The NWS expects the cold front to quickly traverse the area late Monday night into early Tuesday, bringing significant rainfall and peaking winds. (AFD)
+Wed 06:00–Thu 06:00: Surface trough (moderate). Snyder expects another frontal system to arrive Wednesday, continuing the progressive sequence of storms moving through the region. (SNYDER1)
+Fri 06:00–Mon 06:00: Atmospheric river (strong). Snyder notes a potentially stronger system or atmospheric river developing around December 19-21, with models showing intense precipitation and flooding concerns. (SNYDER1)
+
+== WHAT CHANGED SINCE THE LAST BRIEFING ==
+Against the Fri 11 Dec 8:41 PST scheduled build, 11 h ago.
+Zone forecast: PZZ134 Admiralty Inlet: Sun ↓ 5–10 kt (was 5–15 kt); Sun Night ↓ 5–10 kt (was 10–15 kt)
+Zone forecast: PZZ130 West Entrance U.S. Waters Strait Of Juan De Fuca: Tonight ↓ 5 kt (was 5–10 kt); Sun Night ↓ 10–20 kt (was 10–25 kt)
+Zone forecast: PZZ150 Coastal Waters From Cape Flattery To James Island Out 10 Nm: Sun Night ↓ 15–20 kt (was 15–25 kt)
+Zone forecast: PZZ170 Coastal Waters From Cape Flattery To James Island 10 To 60 Nm: Sun ↓ 10 kt (was 10–15 kt); Sun Night ↓ 15–20 kt (was 15–25 kt)
+Zone forecast: PZZ800 Cape Flattery to Cape Shoalwater between 60 NM and 150 NM offshore: Sat ↓ 5–20 kt (was 5–25 kt); Sun ↓ 5–15 kt (was 10–20 kt); Sun Night ↓ 10–20 kt (was 15–25 kt); Mon ↓ 15–25 kt (was 20–30 kt); Mon Night ↓ 15–25 kt (was 25–35 kt)
+Zone forecast: PZZ900 Cape Flattery to Cape Shoalwater between 150 NM and 250 NM offshore: Sat Night ↑ 10–25 kt (was 10–20 kt); Mon ↓ 20–30 kt (was 25–35 kt); Mon Night ↓ 20–30 kt (was 20–35 kt)
+Forecast discussion: New Area Forecast Discussion, issued Fri 13:47 PST — every section rewritten.
+Models at the stations, next 48 h: Port Townsend: HRRR peak 27 kt Sun 0:00 (was 21 kt Sat 21:00)
+High Seas (NE Pacific): Storm Warnings: 2 (was 1)
+No warning or advisory issued or ended.
+
+== THE LAST FEW DAYS ==
+Changed: The NWS Seattle forecasters have refined their account of the incoming atmospheric river systems over the last few days. Initially, on Thursday evening, the model indicated a strong second system driving gusty winds through Wednesday and Thursday. By Friday morning, this intensity was amplified in Puget Sound, with Sunday night winds increasing from 10-15 to 15-20 knots and Monday day winds rising from 15-25 to 20-30 knots. However, by Friday evening, the forecast shifted again; while Monday day winds remained high at 15-30 knots, Sunday night winds were reduced back to 10-20 knots. Additionally, Tuesday night winds in the Strait weakened from 10-25 to 5-20 knots. These changes suggest the primary wind threat has been slightly moderated in specific zones, though the overall active pattern remains consistent.
+Verified: The verification record is currently too short to judge forecast accuracy. No periods have been checked yet against measured station data. The build record began on Thursday at 19:50 Pacific time. Consequently, there are zero periods checked, with zero inside the range, zero above, and zero below. We will assess how the recent zone forecasts compared with what the stations measured once sufficient data accumulates.
+
+== SIMILAR SET-UPS (EXPERIMENTAL) ==
+Gradients in hPa: Strait (Neah Bay − Pt Townsend), Sound (Pt Townsend − Tacoma), 12 h change at Pt Townsend.
+Today (now): Strait -0.5, Sound -0.7, 12 h +6.2
+25 November 2022: Strait -1.2, Sound -1.1, 12 h +6.0; closeness 0.36; then Neah Bay buoy 26 kt g35, Port Townsend 22 kt g33, West Point 43 kt g47
+4 January 2026: Strait -0.8, Sound -0.6, 12 h +5.9; closeness 0.38; then Neah Bay buoy 31 kt g38, Port Townsend 26 kt g34, West Point 30 kt g33
+6 December 2025: Strait -0.9, Sound -2.0, 12 h +6.4; closeness 0.4; then Neah Bay buoy 18 kt g24, Port Townsend 23 kt g30, West Point 25 kt g30
+
+== NWS SYNOPSIS: INLAND AND COASTAL WATERS ==
+Seas remain elevated but begin an easing trend this afternoon through Saturday. High pressure briefly takes over on Saturday before another series of weather systems move through the area starting Sunday into the first half of the week. Expect a return to windy conditions with rain and elevated sea states as the active pattern continues over the area.
+
+== NWS ZONE FORECASTS: PUGET SOUND & ADMIRALTY INLET ==
+Puget Sound and Hood Canal (PZZ135), issued Fri 14:29
+.TONIGHT...SE wind around 5 kt, veering to S after midnight. Waves around 2 ft or less.
+.SAT...S wind around 5 kt. Waves around 2 ft or less. Patchy dense fog in the morning.
+.SAT NIGHT...S wind 15 to 20 kt. Waves around 2 ft or less. A chance of rain in the evening, then rain after midnight.
+.SUN...S wind 10 to 15 kt, easing to 5 to 10 kt in the afternoon. Waves around 2 ft or less. Rain.
+.SUN NIGHT...S wind 10 to 15 kt, rising to 15 to 20 kt after midnight. Waves around 2 ft or less. Rain likely, mainly in the evening.
+.MON...S wind 15 to 20 kt. Waves around 2 ft or less. Rain.
+.MON NIGHT...S wind 20 to 25 kt, becoming SW 10 to 15 kt after midnight. Waves around 2 ft or less. Rain.
+.TUE...S wind 5 to 10 kt. Waves around 2 ft or less.
+.TUE NIGHT...SE wind around 5 kt. Waves around 2 ft or less.
+.WED...SE wind around 5 kt, veering to S in the afternoon. Waves around 2 ft or less. A chance of rain.
+.WED NIGHT...S wind 5 to 10 kt. Waves around 2 ft or less. A chance of rain.
+Admiralty Inlet (PZZ134), issued Fri 14:29
+.TONIGHT...NE wind around 5 kt, veering to SE after midnight. Waves around 2 ft or less.
+.SAT...S wind 5 to 10 kt. Waves around 2 ft or less.
+.SAT NIGHT...S wind 15 to 20 kt. Waves around 2 ft or less, then around 3 ft after midnight. A chance of rain in the evening, then rain after midnight.
+.SUN...SE wind 5 to 10 kt. Waves around 2 ft or less. Rain.
+.SUN NIGHT...SE wind 5 to 10 kt. Waves around 2 ft or less. Rain likely, mainly in the evening.
+.MON...S wind 15 to 20 kt, rising to 25 to 30 kt in the afternoon. Waves around 2 ft or less, then around 3 ft in the afternoon. A chance of rain in the morning, then rain in the afternoon.
+.MON NIGHT...S wind 20 to 25 kt, veering to W after midnight. Waves around 3 ft. Rain.
+.TUE...SW wind 10 to 15 kt, becoming SE 5 to 10 kt in the afternoon. Waves around 3 ft in the morning, then around 2 ft or less. A chance of rain in the morning.
+.TUE NIGHT...SE wind 5 to 10 kt. Waves around 2 ft or less.
+.WED...SE wind 10 to 15 kt, rising to 15 to 20 kt in the afternoon. Waves around 2 ft or less. A chance of rain.
+.WED NIGHT...S wind 15 to 20 kt, easing to 10 to 15 kt after midnight. Waves around 2 ft or less. A chance of rain.
+
+== NWS ZONE FORECASTS: THE STRAIT ==
+East Entrance U.S. Waters Strait Of Juan De Fuca (PZZ132), issued Fri 14:29
+.TONIGHT...NW wind around 5 kt, veering to SE late. Waves around 2 ft or less.
+.SAT...SE wind 5 to 10 kt. Waves around 2 ft or less.
+.SAT NIGHT...SE wind 15 to 20 kt. Waves around 2 ft or less, then around 3 ft after midnight. Rain.
+.SUN...S wind 10 to 15 kt, becoming SE 5 to 10 kt in the afternoon. Waves around 2 ft or less. Rain.
+.SUN NIGHT...SE wind 5 to 10 kt. Waves around 2 ft or less. Rain, mainly in the evening.
+.MON...SE wind 5 to 10 kt, rising to 25 to 30 kt with gusts up to 40 kt in the afternoon. Waves around 2 ft or less, then around 3 ft in the afternoon. Rain.
+.MON NIGHT...SW wind 25 to 30 kt, veering to W after midnight. Waves 3 to 5 ft, building to 5 to 8 ft after midnight. Rain.
+.TUE...W wind 20 to 25 kt, becoming SW 10 to 15 kt in the afternoon. Waves 5 to 7 ft, subsiding to 3 to 4 ft in the afternoon.
+.TUE NIGHT...SE wind 5 to 10 kt, becoming E 10 to 15 kt after midnight. Waves around 3 ft in the evening, then around 2 ft or less.
+.WED...SE wind 15 to 20 kt, rising to 20 to 25 kt in the afternoon. Waves around 3 ft in the morning, then around 2 ft or less. A chance of rain.
+.WED NIGHT...S wind 15 to 20 kt, easing to 10 to 15 kt after midnight. Waves around 2 ft or less. A chance of rain.
+Central U.S. Waters Strait Of Juan De Fuca (PZZ131), issued Fri 14:29
+.TONIGHT...W wind 5 to 10 kt, becoming SW late. Waves around 3 ft.
+.SAT...S wind around 5 kt. Waves around 2 ft or less.
+.SAT NIGHT...SE wind 5 to 10 kt, becoming S 10 to 15 kt after midnight. Waves around 2 ft or less. Rain.
+.SUN...SW wind 10 to 15 kt, becoming S 5 to 10 kt in the afternoon. Waves around 3 ft. Rain.
+.SUN NIGHT...SE wind 5 to 10 kt, becoming S 10 to 15 kt after midnight. Waves around 3 ft. Rain.
+.MON...S wind 10 to 15 kt, rising to 25 to 30 kt with gusts up to 40 kt in the afternoon. Waves 3 to 4 ft. Rain.
+.MON NIGHT...W wind 25 to 30 kt with gusts up to 40 kt. Waves 4 to 6 ft, building to 6 to 9 ft after midnight. Rain.
+.TUE...W wind 20 to 25 kt, easing to 10 to 15 kt in the afternoon. Waves 5 to 7 ft, subsiding to 3 to 5 ft in the afternoon. A chance of rain in the morning.
+.TUE NIGHT...E wind 5 to 10 kt, rising to 15 to 20 kt after midnight. Waves 3 to 4 ft.
+.WED...E wind 15 to 20 kt, becoming SE 10 to 15 kt in the afternoon. Waves 3 to 5 ft. A chance of rain.
+.WED NIGHT...S wind 5 to 10 kt. Waves around 2 ft or less. Rain likely, mainly in the evening.
+West Entrance U.S. Waters Strait Of Juan De Fuca (PZZ130), issued Fri 14:29 — SMALL CRAFT ADVISORY IN EFFECT THROUGH LATE TONIGHT
+.TONIGHT...NW wind around 5 kt. Seas 5 to 7 ft. Wave Detail: W 7 ft at 12 seconds.
+.SAT...S wind 5 to 10 kt. Seas 3 to 5 ft. Wave Detail: W 5 ft at 12 seconds. A chance of rain in the afternoon.
+.SAT NIGHT...S wind 15 to 20 kt, veering to SW after midnight. Seas 3 to 5 ft. Wave Detail: S 3 ft at 4 seconds and W 5 ft at 11 seconds. Rain.
+.SUN...W wind 10 to 15 kt, becoming S 5 to 10 kt in the afternoon. Seas 4 to 6 ft. Wave Detail: W 6 ft at 13 seconds. Rain.
+.SUN NIGHT...S wind 10 to 15 kt, rising to 15 to 20 kt after midnight. Seas 5 to 7 ft. Wave Detail: SE 3 ft at 4 seconds and W 7 ft at 13 seconds. Rain.
+.MON...S wind 20 to 25 kt with gusts up to 35 kt, rising to 25 to 30 kt with gusts up to 45 kt in the afternoon. Seas 6 to 9 ft. Wave Detail: S 5 ft at 5 seconds and W 9 ft at 12 seconds. Rain.
+.MON NIGHT...W wind 25 to 30 kt with gusts up to 40 kt. Seas 8 to 11 ft, building to 9 to 13 ft after midnight. Wave Detail: W 13 ft at 16 seconds. Rain.
+.TUE...W wind 15 to 20 kt, becoming SW 5 to 10 kt in the afternoon. Seas 8 to 11 ft. Wave Detail: W 11 ft at 16 seconds. A chance of rain in the morning.
+.TUE NIGHT...E wind 10 to 15 kt, rising to 15 to 20 kt after midnight. Seas 6 to 9 ft. Wave Detail: E 5 ft at 5 seconds and W 9 ft at 15 seconds. A chance of rain after midnight.
+.WED...E wind 20 to 25 kt, becoming SE 15 to 20 kt in the afternoon. Seas 6 to 9 ft. Wave Detail: E 6 ft at 5 seconds and W 7 ft at 13 seconds. A chance of rain in the morning, then rain in the afternoon.
+.WED NIGHT...S wind 15 to 20 kt, easing to 10 to 15 kt after midnight. Seas 8 to 9 ft, building to 9 to 11 ft after midnight. Wave Detail: S 2 ft at 3 seconds and W 7 ft at 13 seconds. Rain.
+
+== NWS ZONE FORECASTS: NORTHERN WATERS ==
+Northern Inland Waters Including The San Juan Islands (PZZ133), issued Fri 14:29
+.TONIGHT...NW wind 5 to 10 kt, easing to around 5 kt late this evening and early morning, veering to E late. Waves around 2 ft or less.
+.SAT...SE wind around 5 kt, rising to 5 to 10 kt in the afternoon. Waves around 2 ft or less.
+.SAT NIGHT...SE wind 15 to 20 kt. Waves around 2 ft or less. Rain.
+.SUN...SE wind 10 to 15 kt, easing to 5 to 10 kt in the afternoon. Waves around 2 ft or less. Rain.
+.SUN NIGHT...SE wind 5 to 10 kt, rising to 10 to 15 kt after midnight. Waves around 2 ft or less. Rain.
+.MON...SE wind 10 to 15 kt, rising to 20 to 25 kt with gusts up to 35 kt in the afternoon. Waves around 2 ft or less. Rain.
+.MON NIGHT...S wind 20 to 25 kt with gusts up to 35 kt, veering to SW after midnight. Waves around 3 ft in the evening, then around 2 ft or less. Rain, mainly in the evening.
+.TUE...SW wind 10 to 15 kt, becoming S 5 to 10 kt in the afternoon. Waves around 2 ft or less.
+.TUE NIGHT...E wind 5 to 10 kt. Waves around 2 ft or less.
+.WED...E wind 5 to 10 kt, becoming SE 10 to 15 kt in the afternoon. Waves around 2 ft or less. A chance of rain.
+.WED NIGHT...S wind 10 to 15 kt. Waves around 2 ft or less. A chance of rain.
+
+== NWS ZONE FORECASTS: COASTAL ==
+Coastal Waters From Cape Flattery To James Island Out 10 Nm (PZZ150), issued Fri 14:29 — SMALL CRAFT ADVISORY IN EFFECT THROUGH LATE TONIGHT
+.TONIGHT...NW wind 10 to 15 kt, easing to 5 to 10 kt late this evening and overnight. Seas 9 to 11 ft, subsiding to 8 to 9 ft after midnight. Wave Detail: W 11 ft at 12 seconds.
+.SAT...SW wind 5 to 10 kt, becoming S 10 to 15 kt in the afternoon. Seas 6 to 8 ft. Wave Detail: W 8 ft at 12 seconds. A chance of rain in the afternoon.
+.SAT NIGHT...S wind 20 to 25 kt, becoming W 15 to 20 kt after midnight. Seas 6 to 8 ft. Wave Detail: SW 7 ft at 7 seconds and W 8 ft at 11 seconds. Rain.
+.SUN...W wind 10 to 15 kt, backing to S in the afternoon. Seas 8 to 11 ft. Wave Detail: SW 4 ft at 7 seconds and W 10 ft at 15 seconds. Rain.
+.SUN NIGHT...S wind 15 to 20 kt. Seas 9 to 11 ft. Wave Detail: W 11 ft at 14 seconds. Rain.
+.MON...S wind 20 to 25 kt, rising to 25 to 30 kt in the afternoon. Seas 11 to 13 ft, building to 13 to 16 ft in the afternoon. Wave Detail: S 11 ft at 7 seconds and W 14 ft at 13 seconds. Rain.
+.MON NIGHT...W wind 25 to 35 kt. Seas 15 to 18 ft, building to 17 to 20 ft after midnight. Wave Detail: NW 2 ft at 17 seconds and W 19 ft at 18 seconds. Showers in the evening, then rain likely after midnight.
+.TUE...W wind 15 to 20 kt, becoming SW 5 to 10 kt in the afternoon. Seas 16 to 20 ft, subsiding to 15 to 17 ft in the afternoon. Wave Detail: W 19 ft at 17 seconds and NW 2 ft at 17 seconds. A chance of rain in the morning.
+.TUE NIGHT...SE wind 10 to 15 kt, rising to 20 to 25 kt after midnight. Seas 13 to 16 ft, subsiding to 10 to 13 ft after midnight. Wave Detail: W 16 ft at 15 seconds. A chance of rain after midnight.
+.WED...SE wind 20 to 25 kt. Seas 9 to 11 ft, building to 10 to 13 ft in the afternoon. Wave Detail: SE 6 ft at 7 seconds, NW 2 ft at 12 seconds and SW 13 ft at 13 seconds. Rain.
+.WED NIGHT...S wind 20 to 25 kt, becoming SW 15 to 20 kt after midnight. Seas 10 to 12 ft, building to 12 to 13 ft after midnight. Wave Detail: SW 13 ft at 13 seconds and W 3 ft at 23 seconds. Rain.
+Coastal Waters From Cape Flattery To James Island 10 To 60 Nm (PZZ170), issued Fri 14:29 — SMALL CRAFT ADVISORY IN EFFECT THROUGH LATE TONIGHT
+.TONIGHT...NW wind 15 to 20 kt, easing to 5 to 10 kt. Seas 10 to 11 ft, subsiding to 8 to 10 ft after midnight. Wave Detail: N 2 ft at 10 seconds and W 11 ft at 12 seconds.
+.SAT...SW wind 5 to 10 kt, becoming S 15 to 20 kt in the afternoon. Seas 6 to 8 ft. Wave Detail: SW 2 ft at 4 seconds and W 8 ft at 12 seconds. Rain in the afternoon.
+.SAT NIGHT...S wind around 20 kt, veering to W after midnight. Seas 7 to 8 ft. Wave Detail: SW 7 ft at 6 seconds, W 8 ft at 12 seconds and W 2 ft at 18 seconds. Rain.
+.SUN...W wind around 10 kt, backing to S in the afternoon. Seas 9 to 11 ft. Wave Detail: S 3 ft at 7 seconds and W 11 ft at 15 seconds. Rain.
+.SUN NIGHT...SW wind 15 to 20 kt. Seas 10 to 11 ft, building to 11 to 13 ft after midnight. Wave Detail: W 13 ft at 14 seconds. Rain.
+.MON...S wind 20 to 25 kt, becoming SW 25 to 30 kt in the afternoon. Seas 12 to 14 ft, building to 14 to 16 ft in the afternoon. Wave Detail: S 10 ft at 8 seconds and W 16 ft at 14 seconds. Rain.
+.MON NIGHT...W wind 25 to 30 kt. Seas 17 to 18 ft, building to 19 to 21 ft after midnight. Wave Detail: W 21 ft at 17 seconds and N 2 ft at 19 seconds. Rain, mainly in the evening.
+.TUE...W wind 15 to 20 kt, becoming SW around 10 kt in the afternoon. Seas 18 to 20 ft, subsiding to 17 to 18 ft in the afternoon. Wave Detail: W 20 ft at 17 seconds and N 2 ft at 18 seconds.
+.TUE NIGHT...SE wind 15 to 20 kt, rising to 25 to 30 kt after midnight. Seas 14 to 16 ft, subsiding to 11 to 13 ft after midnight. Wave Detail: W 16 ft at 15 seconds and N 2 ft at 16 seconds. A chance of rain.
+.WED...S wind 25 to 30 kt. Seas 12 to 16 ft. Wave Detail: S 10 ft at 8 seconds, NW 4 ft at 12 seconds and SW 15 ft at 13 seconds. Rain.
+.WED NIGHT...S wind 20 to 25 kt, becoming SW 15 to 20 kt after midnight. Seas 11 to 13 ft, building to 13 to 15 ft after midnight. Wave Detail: S 2 ft at 7 seconds, NW 2 ft at 12 seconds and SW 15 ft at 14 seconds. Rain, mainly in the evening.
+
+== NWS ZONE FORECASTS: OFFSHORE ==
+Cape Flattery to Cape Shoalwater between 60 NM and 150 NM offshore (PZZ800), issued Fri 14:19 — GALE FORCE WINDS POSSIBLE WED
+.TONIGHT...NW winds 15 to 25 kt. Seas 9 to 13 ft.
+.SAT...W to NW winds 5 to 15 kt, becoming S to SW 10 to 20 kt. Seas 7 to 10 ft.
+.SAT NIGHT...S to SW winds 15 to 25 kt. Seas 6 to 9 ft.
+.SUN...W winds 5 to 15 kt, becoming S to SW. Seas 8 to 12 ft.
+.SUN NIGHT...W to SW winds 10 to 20 kt. Seas 11 to 13 ft.
+.MON...S to SW winds 15 to 25 kt. Seas 11 to 15 ft.
+.MON NIGHT...W winds 15 to 25 kt. Seas 14 to 20 ft.
+.TUE...NW winds 10 to 20 kt, becoming S less than 10 kt. Seas 15 to 19 ft.
+.TUE NIGHT...S winds 20 to 30 kt. Seas 11 to 15 ft.
+.WED...S to SE winds 30 to 40 kt. Seas 10 to 15 ft.
+.WED NIGHT...SW winds 15 to 20 kt, diminishing to 10 to 15 kt. Seas 12 to 15 ft.
+Cape Flattery to Cape Shoalwater between 150 NM and 250 NM offshore (PZZ900), issued Fri 14:19 — GALE FORCE WINDS POSSIBLE TUE NIGHT
+.TONIGHT...NW winds 10 to 20 kt, becoming W to NW 5 to 15 kt. Seas 9 to 13 ft.
+.SAT...S to SW winds 15 to 25 kt. Seas 7 to 9 ft. Slight chance of rain.
+.SAT NIGHT...S to SW winds 15 to 25 kt, becoming W 10 to 15 kt. Seas 7 to 13 ft.
+.SUN...W winds less than 10 kt, becoming SW 15 to 25 kt. Seas 9 to 13 ft.
+.SUN NIGHT...SW winds 20 to 30 kt. Seas 12 to 15 ft.
+.MON...W to SW winds 20 to 30 kt. Seas 12 to 20 ft.
+.MON NIGHT...W to NW winds 20 to 30 kt. Seas 15 to 22 ft.
+.TUE...NW winds 10 to 20 kt, becoming S 15 to 25 kt. Seas 15 to 19 ft.
+.TUE NIGHT...S winds 30 to 40 kt. Seas 12 to 18 ft.
+.WED...S to SE winds 30 to 40 kt, becoming S to SW 20 to 30 kt. Seas 12 to 17 ft.
+.WED NIGHT...W winds 15 to 20 kt. Seas 13 to 19 ft.
+
+== NWS SEATTLE AREA FORECAST DISCUSSION ==
+Issued 2026-12-11T13:47:00-08:00
+SYNOPSIS: Snow showers will taper off tonight as the convergence zone loses steam. Mostly dry and cooler conditions Saturday. The next weather system will move through Saturday night into Monday, for additional mountain snow. A brief break is possible during the day Monday before another round of rain, mountain snow, and breezy winds Monday night into Tuesday. Tuesday night into Wednesday again will be cooler and mostly dry before a series of systems looks to move through the area through the end of the week for additional rain, mountain snow, and breezy winds.
+SHORT TERM: The convergence zone continues to produce significant snowfall between Stevens and Snoqualmie Pass as it slowly drifts southwards this afternoon. Expect a few (2-4") inches of additional snowfall at Snoqualmie Pass through this evening before the convergence zone dissipates tonight. Elsewhere, mostly dry conditions will prevail tonight into much of Saturday. With some breaks in the clouds overnight and light winds, expect areas of fog and freezing fog to develop overnight into early Saturday morning. Cool low temperatures tonight, reaching the upper 20s to mid 30s. Highs Saturday in the mid 40s. The next system will begin to move into the area Saturday night with moisture continuing to stream in through much of Sunday. Snow levels will initially begin low, around 2000 ft, but will slowly rise up during the day Sunday. This will promote a relatively short period of significant mountain snowfall overnight into Sunday. Snow levels will rise above pass level Sunday afternoon/evening. Outside of snow, rain will be the heaviest over the Pacific Coast, Olympics, and central Cascades. Much of the Puget Sound interior will be shadowed with only a few tenths of an inch forecast on Sunday.
+LONG TERM: Once the warm front moves through it begins to lift north Sunday night into Monday, leaving much of western Washington relatively dry throughout the day. The cold front will then quickly traverse the area late Monday night into early Tuesday, bringing the next round of more significant rainfall and higher-elevation mountain snow as snow levels slowly fall during the day Tuesday. Winds will also increase during the day Monday, with winds peaking as the front moves through overnight into early Tuesday. Models continue to favor another brief dry period in-between systems on Tuesday. Wednesday and beyond, model solutions split between another strong upper level trough bringing another strong system through the area, or if it digs well down the coast, leaving the Pacific northwest under split flow aloft, allowing for the incoming system to move south and weaken as it approaches the area. Nevertheless, wet conditions and additional active, impactful weather remains favored through the end of the week and next weekend. The CPC continues to highlight western WA for a moderate (40-60%) risk for heavy rain, heavy mountain snow, and strong winds through the 21st.
+AVIATION: Mixed conditions still out there this afternoon along with an ongoing convergence zone. Generally seeing a spread of MVFR to low end VFR across most terminals, the exception is KPAE where the aforementioned convergence zone is bringing conditions down to IFR in heavier periods of rain. Convergence zone activity will move southward and dissipate later this evening, allowing for terminals to recover to high end MVFR to VFR. South/southwesterly winds will become light overnight, which could allow some fog development across lower prone terminals early Saturday morning for brief MVFR/IFR conditions. Otherwise, VFR will return through the day on Saturday. KSEA...MVFR conditions this afternoon. Gradual improvement to VFR later this evening into the overnight. Additionally, there is a chance of fog early Saturday morning with a 25-30% chance of brief MVFR conditions. Otherwise, VFR should continue through Saturday, with light southerly winds.
+MARINE: Conditions will begin to ease over the coastal waters this afternoon as a surface high pressure builds offshore. A small craft advisory remains in effect for all coastal water zones and the West Entrance of the Strait of Juan De Fuca due to seas above 10 feet. Seas look to stay above 10 feet through at least Saturday morning. An additional system arriving Sunday into Monday will likely bring another round of increased winds and elevated seas. Active weather continues throughout the remainder of next week, with building seas Tuesday into Wednesday possibly getting into the 15 to 20 feet range. Mazurkiewicz
+HYDROLOGY: A few scattered showers across the area will taper off tonight. The Skokomish river continues to recede and will drop below flood stage tonight. Given that there will be additional rounds of rainfall through the late weekend and early next week time period, it is expected to rise again back into flood stage next week. The next hydrologically impactful system will be the next atmospheric river that moves through from early Sunday through early Tuesday. It looks to have two main rounds of precipitation, one on Sunday and another late Monday. Snow levels will quickly rise on Sunday up to 5000-5000 ft through Monday before lowering to around 3000 ft on Tuesday. Additional rises on area rivers will be possible, additionally, flooding on the Skokomish will be possible during this period. Landslides will become increasingly likely as well, with additional rainfall and snowmelt atop saturated soils. 62/21
+SEW WATCHES/WARNINGS/ADVISORIES: WA...Winter Storm Watch from Saturday evening through Sunday evening for Cascades of Snohomish and Northern King Counties-Cascades of Whatcom and Skagit Counties. Winter Storm Warning until 10 PM PST this evening for Cascades of Pierce and Lewis Counties-Cascades of Snohomish and Northern King Counties. Winter Weather Advisory until 10 PM PST this evening for Cascades of Southern King County. PZ...Small Craft Advisory until 4 PM PST this afternoon for Grays Harbor Bar. Small Craft Advisory until 4 AM PST Saturday for Coastal Waters From Cape Flattery To James Island 10 To 60 Nm- Coastal Waters From Cape Flattery To James Island Out 10 Nm-Coastal Waters From James Island To Point Grenville 10 To 60 Nm-Coastal Waters From James Island To Point Grenville Out 10 Nm-Coastal Waters From Point Grenville To Cape Shoalwater 10 To 60 Nm-Coastal Waters From Point Grenville To Cape Shoalwater Out 10 Nm-West Entrance U.S. Waters Strait Of Juan De Fuca.

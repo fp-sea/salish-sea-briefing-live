@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listen — Salish Sea marine briefing</title>
+<meta name="description" content="The Salish Sea marine briefing as audio: AI-written and AI-read, with chapters, scrubbing and playback speed.">
+<style>
+:root{--ink:#16202a;--ink-2:#4a5866;--line:#dbe2e8;--bg:#fff;--accent:#1f4e79;--soft:#eef3f8;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:16px}
+h2{font-size:1.15rem;margin:8px 0 2px}
+.sub{color:var(--ink-2);font-size:.88rem;margin:0 0 10px}
+/* ---- player ---- */
+.listen{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.listen button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;
+  padding:6px 10px;cursor:pointer;min-height:36px}
+.listen button:hover{border-color:var(--accent)}
+.listen .play{background:var(--accent);color:#fff;border-color:var(--accent);min-width:84px;font-weight:600}
+.time{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:.9rem;margin-left:auto}
+.bar{position:relative;height:28px;margin:10px 0 4px;cursor:pointer;touch-action:none}
+.track{position:absolute;left:0;right:0;top:11px;height:6px;background:var(--line);border-radius:3px}
+.fill{position:absolute;left:0;top:11px;height:6px;background:var(--accent);border-radius:3px;width:0}
+.tick{position:absolute;top:6px;width:2px;height:16px;background:#fff;border-left:1px solid var(--ink-2)}
+.knob{position:absolute;top:5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3px #fff;left:0}
+.chap-now{font-size:.9rem;color:var(--ink-2);min-height:1.3em}
+.chaps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chaps button{font-size:.85rem;padding:5px 9px;min-height:32px}
+.chaps button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chaps small{color:inherit;opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.speed{display:flex;gap:4px;align-items:center;font-size:.85rem;color:var(--ink-2)}
+.speed button{padding:4px 7px;min-height:30px;font-size:.85rem}
+.speed button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+details.tx{margin-top:10px}
+details.tx summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+.tx h3{font-size:.95rem;margin:12px 0 2px;cursor:pointer;color:var(--accent)}
+.tx h3 small{color:var(--ink-2);font-weight:normal}
+.tx p{margin:0 0 6px;font-size:.92rem}
+.tx section.on h3{text-decoration:underline}
+.ai-note{font-size:.85rem;border-left:3px solid #d97706;background:#fff4e5;padding:6px 10px;margin:0 0 10px}
+.role{font-size:.75rem;color:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:0 6px;margin-left:6px;font-weight:normal}
+.note{font-size:.8rem;color:var(--ink-2);margin-top:8px}
+.nav{font-size:.9rem;margin:0 0 6px}
+@media (prefers-color-scheme: dark){:root{--ink:#e6edf3;--ink-2:#9fb0c0;--line:#33414f;--bg:#0f161d;--accent:#6fa8dc;--soft:#16212b}
+ .listen button{background:#1c2834;color:var(--ink)} .ai-note{background:#2a2112} .tick{background:var(--bg)}}
+</style></head><body><main>
+<p class="nav"><a href="../index.html">← Full briefing</a> · <a href="../ai.html">AI discussion</a> · <a href="../guide.html">Guide</a></p>
+<h2>Listen to the Salish Sea marine briefing</h2>
+<p class="sub" id="sub"></p>
+<p class="ai-note"><b>AI-generated audio.</b> Written and read by AI from this build's sources; not an official forecast and it can be wrong. Check the <a href="../index.html#sources">source documents linked in the briefing</a> before you go out.</p>
+<div class="listen" id="listen">
+  <audio id="au" preload="metadata"></audio>
+  <div class="row">
+    <button class="play" id="play" aria-label="Play">▶ Play</button>
+    <button id="back" aria-label="Back 15 seconds">↺ 15</button>
+    <button id="fwd" aria-label="Forward 30 seconds">30 ↻</button>
+    <span class="time" id="time">0:00 / 0:00</span>
+  </div>
+  <div class="bar" id="bar" role="slider" aria-label="Position" tabindex="0">
+    <div class="track"></div><div class="fill" id="fill"></div><div id="ticks"></div><div class="knob" id="knob"></div>
+  </div>
+  <div class="chap-now" id="now"></div>
+  <div class="chaps" id="chaps"></div>
+  <div class="row" style="margin-top:8px"><span class="speed" id="speed">Speed </span></div>
+  <details class="tx"><summary>Transcript</summary><div id="tx"></div></details>
+  <p class="note">Written by local AI models from this build's sources and checked by code and two reviewing models. Two voices: the forecaster covers the conditions and the week ahead; the coach covers what it means on the water. The warnings and the conditions and forecast are put together by code straight from the National Weather Service products, the stations and the models; the rest is written by AI.</p>
+</div>
+</main>
+<script>
+const B = {"built": "2026-12-12T03:58:11+00:00", "written": "2026-12-12T03:58:11+00:00", "file": "briefing-202612120403.m4a", "seconds": 367.5, "voices": ["af_heart", "am_michael"], "engine": "Kokoro", "full": false, "chapters": [{"title": "Introduction", "start": 0.0, "voice": 0, "text": "This is the Salish Sea marine briefing for Friday, 7:58 p.m. It is written and read by AI, from the National Weather Service forecasts, the observations, the models and the forecasters' discussions linked on the briefing page. It is not an official forecast, and it can be wrong: check those sources before you go out."}, {"title": "Warnings and watches", "start": 21.75, "voice": 0, "text": "Small craft advisory for the western Strait, the coast inside 10 miles and the coast out to 60 miles, until 4 a.m. Saturday. Nothing is in force for Puget Sound."}, {"title": "Conditions and forecast", "start": 36.35, "voice": 0, "text": "Puget Sound and Admiralty Inlet: At 7:10 this evening, the stations measured 2 to 8 knots, mostly east. The models' strongest, at the windiest station in the area, is south 23 to 27 knots, gusts to 36, Monday morning through Monday afternoon. The zone forecast has 15 to 30 knots then. The Strait of Juan de Fuca: At 7:10 this evening, the stations measured 4 to 8 knots, mostly northeast. The models' strongest, at the windiest station in the area, is south 32 to 32 knots, gusts to 45, Monday afternoon. The zone forecast has 5 to 30 knots then. The San Juans and northern waters: At 7:00 this evening, the stations measured 0 to 12 knots, mostly south. The models' strongest, at the windiest station in the area, is south 27 to 27 knots, gusts to 38, Monday afternoon. The zone forecast has 10 to 25 knots then. On the coast from Cape Flattery to James Island: tonight, northwest wind 10 to 15 knots, easing to 5 to 10 knots late this evening and overnight. Seas 9 to 11 feet, subsiding to 8 to 9 feet after midnight; Saturday, southwest wind 5 to 10 knots, becoming south 10 to 15 knots in the afternoon. Seas 6 to 8 feet. Offshore, 60 to 250 miles out: gale force winds possible Tuesday night; gale force winds possible Wednesday. The chapter on our local waters is not available this time: it did not pass the fact check."}, {"title": "Synoptic: the week ahead", "start": 133.62, "voice": 0, "text": "The Seattle forecasters expect an upper trough to slide into the region overnight Friday, maintaining enough moisture for tapering snow showers through Saturday. A deep surface trough will carry that activity from Saturday evening into Monday morning, bringing streaming moisture and notable mountain snowfall alongside rising winds. Models agree a ridge builds Friday night and holds through Saturday, while Michael Snyder notes it extends into Sunday. That warm front lifts northward Sunday evening into Monday morning, leaving western Washington relatively dry. A strong cold front will sweep across late Monday evening into Tuesday morning, delivering heavy rain and peak gusts. Model solutions diverge on whether a deep trough digs down the coast or maintains split flow through Monday morning. The official forecast has shifted over recent updates as the model guidance refined their account of incoming atmospheric river systems, initially amplifying Sunday night and Monday day winds before moderating them back down in the latest cycle. That's the big picture. Now, how it plays out on our waters, and why."}, {"title": "Regional", "start": 205.9, "voice": 1, "text": "The pressure pattern over western Washington and southern British Columbia shows a slight inland high relative to the coast, which currently drives light easterly flow through the gap. Along the Puget Sound axis, higher pressure at Tacoma compared to Port Townsend pushes southerly winds up the channel. As the deep surface trough approaches Saturday evening, the zone forecast anticipates this gradient tightening considerably, shifting the flow to southerlies around fifteen to twenty knots. By Sunday night, the pressure difference will likely reverse as the warm front lifts northward, easing the gradient and allowing winds to drop back toward ten to fifteen knots. The Seattle forecasters note that this setup will gradually give way to stronger onshore flow as the next system moves inland Monday morning."}, {"title": "Seen this before", "start": 261.05, "voice": 1, "text": "Checking the archive for similar setups reveals a pattern where successive frontal systems bring mountain snow and blustery conditions, much like the cold wave that moved through in late November. That earlier case featured cool air behind an upper trough resulting in low-level northeasterly winds in the Fraser River valley before shifting to stronger southerlies as the next system approached. Another comparable event from early January showed wind potential lingering on the fringes of headlines, remaining breezy with gusts up to thirty miles per hour but fading from a significant event."}, {"title": "On the water", "start": 304.95, "voice": 1, "text": "You will notice the pressure gradient tightening as the station readings show a rapid drop in millibars at Neah Bay compared to Port Townsend, which adds an isallobaric wind component that briefly exceeds the instantaneous gradient. The sky will likely clear and cool overnight Friday as the convergence zone drifts south, but fog may develop in sheltered bays before the southerly flow establishes itself Saturday night. On the water, you can watch for the swell period to lengthen as distant storms build up offshore, creating a combined sea state that feels steeper where the wind blows against the tidal current. A reliable rule of thumb from the pressure wind relationship is that a gradient of one millibar per hundred kilometers typically produces a geostrophic wind near fourteen knots, with surface friction reducing it to around ten knots over open water. That's the briefing. Every source is linked on the briefing page."}]};
+const au = document.getElementById("au"), $ = id => document.getElementById(id);
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const dur = () => au.duration || B.seconds;
+au.src = B.file;
+const built = new Date(B.written || B.built);
+$("sub").textContent = (B.full ? "" : B.chapters.length <= 3 ? "Conditions only this time · " : "Some chapters not available this time · ") + `Written ${built.toLocaleString([], {weekday: "short", hour: "numeric", minute: "2-digit"})} · ${fmt(B.seconds)} · ${B.chapters.length} chapters`;
+const KEY = "salish-audio:" + B.built;
+// chapters: buttons, ticks, transcript
+B.chapters.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.innerHTML = `${c.title}<small>${fmt(c.start)}</small>`;
+  b.onclick = () => { au.currentTime = c.start + 0.01; au.play(); };
+  $("chaps").append(b);
+  if (i) { const t = document.createElement("div"); t.className = "tick"; t.style.left = (100 * c.start / B.seconds) + "%"; t.title = c.title; $("ticks").append(t); }
+  const s = document.createElement("section");
+  const role = !B.voices ? "" : `<span class="role">${c.voice === B.voices[0] ? "Forecaster" : "Coach"}</span>`;
+  s.innerHTML = `<h3>${c.title} <small>${fmt(c.start)}</small>${role}</h3>` + c.text.split(/(?<=[.!?])\s+(?=[A-Z])/).reduce((a, x, k) => {
+    (a[Math.floor(k / 4)] ??= []).push(x); return a; }, []).map(p => `<p>${p.join(" ")}</p>`).join("");
+  s.querySelector("h3").onclick = () => { au.currentTime = c.start + 0.01; au.play(); };
+  $("tx").append(s);
+});
+const chapAt = t => B.chapters.reduce((k, c, i) => t >= c.start ? i : k, 0);
+// speed
+const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
+let rate = +localStorage.getItem("salish-audio:rate") || 1;
+SPEEDS.forEach(r => { const b = document.createElement("button"); b.textContent = r + "×"; b.dataset.r = r;
+  b.onclick = () => setRate(r); $("speed").append(b); });
+function setRate(r) { rate = r; au.playbackRate = r; localStorage.setItem("salish-audio:rate", r);
+  $("speed").querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.r === r)); }
+setRate(rate);
+// transport
+$("play").onclick = () => au.paused ? au.play() : au.pause();
+$("back").onclick = () => au.currentTime = Math.max(0, au.currentTime - 15);
+$("fwd").onclick = () => au.currentTime = Math.min(dur(), au.currentTime + 30);
+au.onplay = au.onpause = () => { $("play").textContent = au.paused ? "▶ Play" : "❚❚ Pause"; };
+au.onloadedmetadata = () => { au.playbackRate = rate; const p = +localStorage.getItem(KEY); if (p > 5 && p < dur() - 5) au.currentTime = p; draw(); };
+au.onratechange = () => { if (au.playbackRate !== rate) au.playbackRate = rate; };
+let last = -1;
+function draw() {
+  const t = au.currentTime, f = 100 * t / dur();
+  $("fill").style.width = f + "%"; $("knob").style.left = f + "%";
+  $("time").textContent = `${fmt(t)} / ${fmt(dur())}`;
+  const k = chapAt(t);
+  if (k !== last) {
+    last = k;
+    $("chaps").querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === k));
+    $("tx").querySelectorAll("section").forEach((s, i) => s.classList.toggle("on", i === k));
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({
+      title: B.chapters[k].title, artist: "Salish Sea marine briefing", album: $("sub").textContent});
+  }
+  $("now").textContent = `Chapter ${k + 1} of ${B.chapters.length}: ${B.chapters[k].title}`;
+}
+au.ontimeupdate = () => { draw(); localStorage.setItem(KEY, au.currentTime); };
+au.onended = () => localStorage.removeItem(KEY);
+// scrubbing (mouse, touch, keyboard)
+const bar = $("bar");
+const seekTo = e => { const r = bar.getBoundingClientRect(); au.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * dur(); draw(); };
+bar.onpointerdown = e => { bar.setPointerCapture(e.pointerId); seekTo(e); bar.onpointermove = seekTo; };
+bar.onpointerup = () => bar.onpointermove = null;
+bar.onkeydown = e => { if (e.key === "ArrowRight") au.currentTime += 5; if (e.key === "ArrowLeft") au.currentTime -= 5; };
+// lock-screen / headphone controls
+if ("mediaSession" in navigator) {
+  const ms = navigator.mediaSession;
+  ms.setActionHandler("seekbackward", () => $("back").click());
+  ms.setActionHandler("seekforward", () => $("fwd").click());
+  ms.setActionHandler("previoustrack", () => { const k = chapAt(au.currentTime); au.currentTime = B.chapters[au.currentTime - B.chapters[k].start > 3 ? k : Math.max(0, k - 1)].start; });
+  ms.setActionHandler("nexttrack", () => { const k = chapAt(au.currentTime); if (k + 1 < B.chapters.length) au.currentTime = B.chapters[k + 1].start; });
+}
+draw();
+</script></body></html>
