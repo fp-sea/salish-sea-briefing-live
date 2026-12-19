@@ -1,0 +1,114 @@
+VANCOUVER ISLAND — Sat 19 Dec 2026 08:05 PST
+Data Source: Environment and Climate Change Canada
+
+WARNINGS: Gale warning (West Coast Vancouver Island South); Gale warning (West Coast Vancouver Island North); Waterspout watch (West Coast Vancouver Island North); Gale warning (Queen Charlotte Sound); Waterspout watch (Queen Charlotte Sound, northern half); Waterspout watch (Queen Charlotte Sound, southern half)
+
+== JUAN DE FUCA STRAIT (issued Sat 19 Dec 03:00 PST)
+east entrance: Today Tonight and Sunday. Wind west 15 to 25 knots becoming west 10 to 20 early this morning then diminishing to light early this evening. Wind becoming southeast 5 to 15 late this evening then backing to northeast 15 Sunday morning. Wind becoming west 15 Sunday evening. Showers ending Sunday morning. Showers Sunday evening.
+west entrance: Today Tonight and Sunday. Wind westerly 10 to 15 knots diminishing to light early this afternoon then becoming northwest 15 near noon Sunday. Scattered showers ending near midnight.
+central strait: Today Tonight and Sunday. Wind west 10 to 20 knots diminishing to light early this evening then becoming west 10 Sunday afternoon. Wind increasing to west 15 Sunday evening. Showers ending Sunday morning. Showers Sunday evening.
+Monday: Wind west 5 to 15 knots.
+Tuesday: Wind east 5 to 15 knots.
+Wednesday: Wind east 5 to 15 knots increasing to east 15 to 25.
+
+== WEST COAST VANCOUVER ISLAND SOUTH (issued Sat 19 Dec 03:00 PST)
+Today Tonight and Sunday. Wind west 10 to 20 knots with gusts to 25 diminishing to light this evening then increasing to north 15 to 25 Sunday morning. Wind increasing to northwest 30 to 40 Sunday afternoon. Showers ending near noon.
+Seas: Today Tonight and Sunday. Seas 4 to 6 metres subsiding to 4 Sunday morning.
+Monday: Wind northwest 25 to 35 knots.
+Tuesday: Wind northwest 15 to 25 knots diminishing to light late in the day.
+Wednesday: Wind southeast 15 to 25 knots increasing to southeast 35 to 45 late in the day.
+
+== WEST COAST VANCOUVER ISLAND NORTH (issued Sat 19 Dec 03:00 PST)
+Today Tonight and Sunday. Wind west 25 to 35 knots diminishing to west 15 to 25 early this evening with gusts to 30 then diminishing to northwest 5 to 15 Sunday morning. Wind increasing to northwest 25 to 35 Sunday afternoon then becoming northwest 30 to 40 Sunday evening. Showers with a risk of thunderstorms.
+Seas: Today Tonight and Sunday. Seas 5 to 7 metres subsiding to 4 to 6 near noon and to 4 Sunday morning.
+Monday: Wind northwest 20 to 30 knots.
+Tuesday: Wind northwest 15 to 25 knots diminishing to light.
+Wednesday: Wind southeast 15 to 25 knots increasing to southeast 45 to 55.
+
+== QUEEN CHARLOTTE SOUND (issued Sat 19 Dec 03:00 PST)
+Today Tonight and Sunday. Wind west 20 to 30 knots with gusts to 35 ending Sunday morning. Wind becoming north 25 to 35 Sunday evening. Showers with a risk of thunderstorms.
+Seas: Today Tonight and Sunday. Seas 5 to 7 metres subsiding to 4 to 6 this afternoon and to 4 Sunday morning.
+Monday: Wind north 15 to 25 knots backing to northwest 20 to 30 in the morning.
+Tuesday: Wind light increasing to south 25 to 35 knots.
+Wednesday: Wind south 25 to 35 knots increasing to southeast 40 to 50 late in the day.
+
+== QUEEN CHARLOTTE STRAIT (issued Sat 19 Dec 03:00 PST)
+Today Tonight and Sunday. Wind southwest 5 to 15 knots becoming light Sunday morning then increasing to northwest 15 to 25 Sunday evening. Showers beginning early this morning changing to rain this evening and ending after midnight. Showers Sunday evening.
+Monday: Wind northwest 15 to 25 knots diminishing to easterly 5 to 15 in the morning.
+Tuesday: Wind southeast 10 to 15 knots increasing to southeast 15 to 25 late in the day.
+Wednesday: Wind southeast 25 to 35 knots increasing to southeast 35 to 45.
+
+== JOHNSTONE STRAIT (issued Sat 19 Dec 03:00 PST)
+Today Tonight and Sunday. Wind southeast 10 to 20 knots diminishing to light near midnight then becoming northwest 5 to 15 Sunday afternoon. Showers ending near noon. Showers Sunday evening.
+Monday: Wind northwest 15 to 25 knots diminishing to northwest 10 to 15 late in the day.
+Tuesday: Wind southeast 5 to 15 knots increasing to southeast 15 to 25 late in the day.
+Wednesday: Wind southeast 20 to 30 knots increasing to southeast 30 to 40.
+
+== STRAIT OF GEORGIA (issued Sat 19 Dec 03:00 PST)
+north of Nanaimo: Today Tonight and Sunday. Wind light except southwest 15 knots near Qualicum Beach. Wind becoming southeast 5 to 15 this morning then becoming light near midnight. Wind increasing to northwest 5 to 15 Sunday morning and to northwest 20 to 30 near noon Sunday. Showers ending early this morning. Showers tonight.
+south of Nanaimo: Today Tonight and Sunday. Wind light becoming southerly 5 to 15 knots early this evening then becoming light after midnight except northeast 15 south of Tsawwassen Sunday morning. Wind becoming northwest 15 to 25 Sunday morning then becoming northwest 20 to 30 near noon Sunday. Showers tonight and Sunday evening.
+Monday: Wind northwest 15 to 25 knots.
+Tuesday: Wind northwest 5 to 15 knots diminishing to light.
+Wednesday: Wind east 5 to 15 knots veering to southeast 15 to 20 late in the day.
+
+== HARO STRAIT (issued Sat 19 Dec 03:00 PST)
+Today Tonight and Sunday. Wind southerly 5 to 15 knots becoming light early this evening then increasing to north 15 overnight. Wind increasing to north 15 to 25 near noon Sunday then becoming north 15 Sunday evening. Showers ending Sunday morning.
+Monday: Wind northwest 10 to 15 knots diminishing to light in the afternoon.
+Tuesday: Wind north 10 to 15 knots diminishing to light.
+Wednesday: Wind light becoming north 10 to 15 knots.
+
+== TIDAL CURRENTS, predicted (Pacific time; kt; NOT FOR NAVIGATION, CHS data, the Canadian Tide and Current Tables prevail)
+-- Today
+Juan de Fuca – East: 03:03 slack, 04:53 ebb 0.3, 06:50 slack, 09:19 flood 0.5, 11:24 slack, 16:18 ebb 2.1, 20:57 slack
+Race Passage: 00:44 slack, 03:18 ebb 2.1, 06:04 slack, 09:01 flood 2.1, 11:01 slack, 14:54 ebb 4.9, 19:07 slack, 21:55 flood 4.5
+Quatsino Narrows: 02:05 slack, 05:31 flood 3.2, 08:42 slack, 12:09 ebb 3.7, 15:53 slack, 18:47 flood 3.1, 21:53 slack
+Scott Channel: 00:57 slack, 04:25 flood 1.2, 07:32 slack, 10:49 ebb 1.5, 14:18 slack, 17:29 flood 1.4, 20:47 slack, 23:19 ebb 0.8
+Weynton Passage: 00:24 slack, 03:05 ebb 1.7, 05:41 slack, 08:38 flood 1.9, 11:14 slack, 14:49 ebb 4.5, 18:25 slack, 21:42 flood 3.4
+Blackney Passage: 00:40 slack, 03:57 ebb 1.3, 07:08 slack, 09:23 flood 0.9, 11:26 slack, 15:28 ebb 2.6, 19:26 slack, 22:07 flood 2.6
+Johnstone Strait – Central: 03:39 ebb 0.7, 16:04 ebb 1.0
+Seymour Narrows: 01:19 slack, 04:16 ebb 6.1, 07:11 slack, 09:51 flood 5.5, 12:28 slack, 16:12 ebb 9.3, 19:25 slack, 22:42 flood 10.2
+Dent Rapids: 00:25 slack, 03:18 ebb 4.5, 06:07 slack, 09:01 flood 4.3, 11:47 slack, 14:41 ebb 6.8, 18:35 slack, 21:25 flood 7.2
+Arran Rapids: 00:10 slack, 03:09 ebb 6.2, 05:59 slack, 08:52 flood 5.6, 11:31 slack, 14:54 ebb 9.2, 18:28 slack, 21:39 flood 9.5
+Gillard Passage: 00:37 slack, 03:17 ebb 4.0, 05:53 slack, 08:59 flood 4.9, 11:49 slack, 15:05 ebb 6.6, 18:29 slack, 21:52 flood 8.2
+Hole in the Wall: 00:11 slack, 03:11 ebb 5.3, 06:01 slack, 08:46 flood 4.7, 11:33 slack, 14:54 ebb 7.3, 18:25 slack, 21:35 flood 8.7
+Beazley Passage: 00:07 slack, 03:03 ebb 5.0, 05:47 slack, 08:41 flood 4.7, 11:27 slack, 14:47 ebb 7.1, 18:12 slack, 21:28 flood 8.4
+Dodd Narrows: 02:33 ebb 3.4, 05:21 slack, 08:16 flood 3.8, 10:59 slack, 14:27 ebb 5.9, 18:00 slack, 21:15 flood 6.6
+Gabriola Passage: 02:54 ebb 2.8, 05:28 slack, 08:09 flood 3.0, 10:47 slack, 14:25 ebb 5.3, 18:18 slack, 21:27 flood 5.6
+Porlier Pass: 00:20 slack, 02:53 ebb 2.6, 05:31 slack, 08:23 flood 3.7, 11:13 slack, 14:40 ebb 4.9, 18:24 slack, 21:34 flood 6.7
+Active Pass: 00:32 slack, 03:14 ebb 1.9, 06:06 slack, 08:48 flood 1.8, 11:15 slack, 15:14 ebb 4.2, 18:50 slack, 22:08 flood 3.7
+-- Sun 20 Dec
+Juan de Fuca – East: 00:25 flood 1.3, 04:24 slack, 06:26 ebb 0.4, 17:06 ebb 2.4, 21:26 slack
+Race Passage: 01:50 slack, 04:22 ebb 2.4, 07:34 slack, 09:54 flood 1.8, 11:38 slack, 15:40 ebb 5.5, 19:47 slack, 22:41 flood 5.4
+Quatsino Narrows: 00:25 ebb 2.4, 03:07 slack, 06:21 flood 3.5, 09:31 slack, 13:09 ebb 4.6, 16:50 slack, 20:07 flood 4.2, 23:04 slack
+Scott Channel: 01:59 slack, 05:21 flood 1.3, 08:19 slack, 11:37 ebb 1.8, 15:13 slack, 18:25 flood 1.6, 21:45 slack
+Weynton Passage: 01:31 slack, 04:10 ebb 1.9, 06:52 slack, 09:33 flood 1.7, 11:54 slack, 15:41 ebb 4.8, 19:08 slack, 22:29 flood 4.0
+Blackney Passage: 01:42 slack, 05:01 ebb 1.5, 08:15 slack, 10:18 flood 0.9, 12:17 slack, 16:12 ebb 2.6, 20:04 slack, 22:53 flood 3.1
+Johnstone Strait – Central: 04:38 ebb 0.8, 16:50 ebb 1.2
+Seymour Narrows: 02:19 slack, 05:19 ebb 7.1, 08:18 slack, 10:47 flood 5.5, 13:18 slack, 17:03 ebb 10.0, 20:12 slack, 23:32 flood 11.9
+Dent Rapids: 01:26 slack, 04:20 ebb 5.1, 07:19 slack, 09:59 flood 4.2, 12:38 slack, 15:30 ebb 7.2, 19:22 slack, 22:09 flood 8.1
+Arran Rapids: 01:13 slack, 04:13 ebb 7.0, 07:12 slack, 09:51 flood 5.5, 12:22 slack, 15:44 ebb 9.7, 19:15 slack, 22:31 flood 10.7
+Gillard Passage: 01:38 slack, 04:20 ebb 4.7, 07:07 slack, 09:56 flood 4.7, 12:38 slack, 15:55 ebb 7.0, 19:16 slack, 22:44 flood 9.3
+Hole in the Wall: 01:12 slack, 04:11 ebb 5.8, 07:15 slack, 09:48 flood 4.5, 12:26 slack, 15:45 ebb 7.6, 19:13 slack, 22:27 flood 9.6
+Beazley Passage: 01:08 slack, 04:06 ebb 5.7, 07:02 slack, 09:42 flood 4.5, 12:20 slack, 15:39 ebb 7.4, 19:01 slack, 22:22 flood 9.3
+Dodd Narrows: 00:56 slack, 03:44 ebb 3.8, 06:43 slack, 09:14 flood 3.6, 11:47 slack, 15:19 ebb 6.4, 18:49 slack, 22:08 flood 7.4
+Gabriola Passage: 01:09 slack, 04:05 ebb 3.2, 06:48 slack, 09:14 flood 2.7, 11:29 slack, 15:14 ebb 5.6, 19:05 slack, 22:21 flood 6.4
+Porlier Pass: 01:26 slack, 04:02 ebb 2.8, 06:52 slack, 09:23 flood 3.4, 11:58 slack, 15:30 ebb 5.3, 19:12 slack, 22:28 flood 7.6
+Active Pass: 01:44 slack, 04:27 ebb 2.2, 07:29 slack, 09:50 flood 1.5, 11:59 slack, 16:04 ebb 4.5, 19:34 slack, 23:02 flood 4.6
+
+== LATEST READINGS (wind kt, pressure hPa, seas m @ period s, visibility nautical miles)
+Race Rocks: NNW 10g14 1015.2 (-0.3/3h) [65 min ago]
+Sheringham Point: — 1014.3 (-0.5/3h) [65 min ago]
+La Perouse Bank: SSE 6g10 1014.0 (-0.4/3h) seas 4.5 m @14s [65 min ago]
+Estevan Point: N 8g10 1013.3 (-0.7/3h) [65 min ago]
+South Brooks: ESE 14g19 1011.6 (-1.8/3h) seas 6.0 m @14s [65 min ago]
+Solander Island: ESE 17g21 1011.4 (-1.2/3h) [65 min ago]
+Sartine Island: WSW 18g23 1010.1 (-1.0/3h) [65 min ago]
+East Dellwood: W 25g31 1008.0 (-1.3/3h) seas 6.4 m @14s [65 min ago]
+West Sea Otter: SSW 19g25 1008.4 (-1.1/3h) seas 6.1 m @13s [65 min ago]
+Herbert Island: SW 6g8 1011.9 (+0.0/3h) [65 min ago]
+Fanny Island: ESE 7g12 1014.4 (-0.5/3h) [65 min ago]
+Grief Point: ENE 1g4 [65 min ago]
+Sentry Shoal: NNW 8g10 1014.0 (-0.1/3h) seas 0.1 m @2s [65 min ago]
+Sisters Island: SW 9g12 1014.1 (-0.3/3h) [65 min ago]
+Ballenas Island: NE 7g8 1013.3 (-0.2/3h) [65 min ago]
+Entrance Island: S 5g6 1014.3 (-0.3/3h) [65 min ago]
