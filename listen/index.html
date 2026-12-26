@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listen — Salish Sea marine briefing</title>
+<meta name="description" content="The Salish Sea marine briefing as audio: AI-written and AI-read, with chapters, scrubbing and playback speed.">
+<style>
+:root{--ink:#16202a;--ink-2:#4a5866;--line:#dbe2e8;--bg:#fff;--accent:#1f4e79;--soft:#eef3f8;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:16px}
+h2{font-size:1.15rem;margin:8px 0 2px}
+.sub{color:var(--ink-2);font-size:.88rem;margin:0 0 10px}
+/* ---- player ---- */
+.listen{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--soft)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.listen button{font:inherit;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;
+  padding:6px 10px;cursor:pointer;min-height:36px}
+.listen button:hover{border-color:var(--accent)}
+.listen .play{background:var(--accent);color:#fff;border-color:var(--accent);min-width:84px;font-weight:600}
+.time{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:.9rem;margin-left:auto}
+.bar{position:relative;height:28px;margin:10px 0 4px;cursor:pointer;touch-action:none}
+.track{position:absolute;left:0;right:0;top:11px;height:6px;background:var(--line);border-radius:3px}
+.fill{position:absolute;left:0;top:11px;height:6px;background:var(--accent);border-radius:3px;width:0}
+.tick{position:absolute;top:6px;width:2px;height:16px;background:#fff;border-left:1px solid var(--ink-2)}
+.knob{position:absolute;top:5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 3px #fff;left:0}
+.chap-now{font-size:.9rem;color:var(--ink-2);min-height:1.3em}
+.chaps{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chaps button{font-size:.85rem;padding:5px 9px;min-height:32px}
+.chaps button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chaps small{color:inherit;opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.speed{display:flex;gap:4px;align-items:center;font-size:.85rem;color:var(--ink-2)}
+.speed button{padding:4px 7px;min-height:30px;font-size:.85rem}
+.speed button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+details.tx{margin-top:10px}
+details.tx summary{cursor:pointer;color:var(--accent);font-size:.9rem}
+.tx h3{font-size:.95rem;margin:12px 0 2px;cursor:pointer;color:var(--accent)}
+.tx h3 small{color:var(--ink-2);font-weight:normal}
+.tx p{margin:0 0 6px;font-size:.92rem}
+.tx section.on h3{text-decoration:underline}
+.ai-note{font-size:.85rem;border-left:3px solid #d97706;background:#fff4e5;padding:6px 10px;margin:0 0 10px}
+.role{font-size:.75rem;color:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:0 6px;margin-left:6px;font-weight:normal}
+.note{font-size:.8rem;color:var(--ink-2);margin-top:8px}
+.nav{font-size:.9rem;margin:0 0 6px}
+@media (prefers-color-scheme: dark){:root{--ink:#e6edf3;--ink-2:#9fb0c0;--line:#33414f;--bg:#0f161d;--accent:#6fa8dc;--soft:#16212b}
+ .listen button{background:#1c2834;color:var(--ink)} .ai-note{background:#2a2112} .tick{background:var(--bg)}}
+/* ---- watch: a picture for every sentence (assets/watch.js, listen/watch.json) ---- */
+.watch{margin:0 0 12px}
+.watch .row{margin-top:6px}
+.watch button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:5px 9px;min-height:32px;cursor:pointer}
+.watch.off .w-stage,.watch.off .w-meta{display:none}
+.watch.rec #w-rec{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.w-stage{position:relative;aspect-ratio:1/1;max-height:88vh;margin:0 auto;background:var(--soft);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.w-layer{position:absolute;inset:0;padding:10px 10px calc(var(--caph,56px) + 8px);opacity:0;transition:opacity .45s;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.nocaps .w-layer{padding-bottom:10px}
+.w-layer.in{opacity:1}
+.w-stage.short{aspect-ratio:1000/560}
+.w-cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);color:#fff;padding:7px 12px;font-size:.95rem;line-height:1.3;min-height:2.6em;box-sizing:border-box}
+.nocaps .w-cap{display:none}
+.w-meta{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--ink-2);margin-top:4px}
+#w-title{font-weight:600;color:var(--ink)}
+.w-fig{margin:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;container-type:size}
+.w-fig>img{max-width:100%;max-height:100%;object-fit:contain}
+.w-box{position:relative;--ar:1.3;width:min(100cqw,100cqh*var(--ar));aspect-ratio:var(--ar)}
+.w-box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.w-dark .w-box{background:#0d1620}
+.w-coast{position:absolute;inset:0;width:100%;height:100%}.w-coast path{fill:none;stroke:#7fa8c8;stroke-width:1.1}
+.w-time{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:.85rem;font-weight:600;padding:2px 7px;border-radius:5px;font-variant-numeric:tabular-nums}
+.w-legend{position:absolute;right:4px;bottom:4px;max-width:45%;max-height:22%;opacity:.92;border-radius:4px}
+.w-mark{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.w-mark i{display:block;width:20px;height:20px;border:3px solid #111;border-radius:50%;box-shadow:0 0 0 2px #fff;animation:w-pulse 1.6s ease-in-out infinite}
+.w-mark b{position:absolute;left:16px;top:-20px;white-space:nowrap;font-size:.78rem;background:rgba(255,255,255,.9);color:#111;padding:0 4px;border-radius:3px}
+@keyframes w-pulse{50%{transform:scale(1.25)}}
+.w-synwrap{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:8px;width:100%;height:100%}
+.w-synwrap:has(> :only-child){grid-template-rows:1fr;align-content:center}
+.w-low{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;min-height:0}
+.w-low:has(> :only-child){grid-template-columns:1fr}
+.w-map{margin:0;display:flex;flex-direction:column;min-height:0;width:min(42vw,360px)}
+.w-map svg.syn-map{width:100%;height:auto;max-height:100%;min-height:0}
+.w-map figcaption{font-size:.7rem;color:var(--ink-2);margin-top:2px}
+.w-map .syn-maptools button{font-size:.7rem}
+.w-syn{min-width:0}.w-syn svg.syn{width:100%;min-width:0;height:auto;max-height:100%;display:block}
+/* timeline + map + charts: the timeline gets a bit over half the height, the map and charts the rest (the timeline at full width took 594 of 678 px and left the map 2 px; 2026-12-14) */
+.w-stage.pair .w-synwrap{grid-template-rows:minmax(0,52%) minmax(0,1fr)}.w-stage.pair .w-syn:not(.w-map){height:100%;display:flex;justify-content:center}.w-stage.pair .w-syn svg.syn{width:auto;height:100%;max-width:100%}
+.w-syn .syn-item{transition:opacity .35s}.w-syn .w-dim{opacity:.2}.w-syn .w-on rect{stroke:var(--ink);stroke-width:2}
+.w-syn .w-pressure .syn-item{opacity:.25}
+.w-band{fill:#d97706;fill-opacity:.13;transition:x .5s ease,width .5s ease}.w-tick line{stroke:var(--tk);stroke-width:1.3;stroke-dasharray:3 3;opacity:.5}.w-tick path{fill:var(--tk);opacity:.6}.w-tick.main line,.w-tick.main path{opacity:1}.p-surface_analysis{--tk:#2563eb}.p-500mb{--tk:#7c3aed}.w-chart[data-p=surface_analysis]{--tk:#2563eb}.w-chart[data-p="500mb"]{--tk:#7c3aed}.w-chart figcaption::before{content:'▼ ';color:var(--tk)}.w-stage.pair{aspect-ratio:1000/900}.w-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:0;position:relative}.w-pair.none::after{content:attr(data-note);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-size:.85rem}.w-chart{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;cursor:pointer;border-radius:6px;outline:2px solid transparent;transition:outline-color .3s}.w-chart[hidden],.w-stage.short .w-pair{display:none}.w-chart.main{outline-color:var(--tk)}.w-chart figcaption{font-size:.72rem;color:var(--ink-2);text-align:center;padding:2px 0}.w-chart.main figcaption{color:var(--ink);font-weight:600}.w-im{position:relative;min-height:0}.w-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}.w-im img.in{opacity:1}.w-cursor{stroke:#d97706;stroke-width:2.5}
+.w-side{flex-direction:column}.w-side img{max-width:100%;max-height:88%;object-fit:contain}.w-side figcaption{font-size:.75rem;color:var(--ink-2);text-align:center}
+.w-card{max-width:640px;max-height:100%;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;box-sizing:border-box}
+.w-card h3{margin:0 0 6px;font-size:1.05rem}.w-card p{margin:0 0 6px;font-size:.92rem}
+.w-card table{border-collapse:collapse;font-size:.9rem;margin:4px 0}.w-card th,.w-card td{text-align:left;padding:3px 10px 3px 0;border-top:1px solid var(--line)}
+.w-card ul{margin:4px 0 0 18px;padding:0;font-size:.95rem}.w-small{font-size:.82rem!important;color:var(--ink-2)}
+.w-big{text-align:center}.w-big h3{font-size:1.5rem}
+.w-text mark{background:#fde68a;color:#111;border-radius:2px;padding:0 1px}
+.w-s{cursor:pointer;border-radius:3px}.w-s:hover{background:var(--soft)}.w-s.on{background:#fde68a;color:#111}
+@media (max-width:640px){.w-low{grid-template-columns:1fr}.w-map{width:100%}.w-pair{grid-template-columns:1fr}.w-chart:not(.main){display:none}.w-chart.main figcaption::after{content:' · tap for the other chart';font-weight:400}.w-stage,.w-stage.pair{aspect-ratio:3/4}.w-stage.short{aspect-ratio:1000/700}.w-cap{font-size:.85rem}.w-side img{max-height:100%}.w-stage.pair{aspect-ratio:auto;max-height:none}.w-stage.pair .w-layer.in{position:relative}.w-stage.pair .w-synwrap{height:auto;grid-template-rows:auto auto}.w-stage.pair .w-syn:not(.w-map){height:auto;display:block}.w-stage.pair .w-syn svg.syn{width:100%;height:auto}.w-stage.pair .w-map svg.syn-map{max-height:none}.w-map .syn-maptools{display:none}.w-low:not(.charts) .w-pair,.w-low.charts .w-map{display:none}.w-chart .w-im{aspect-ratio:1.57}.w-low:has(.w-pair:not(.none)) .w-map{cursor:pointer}.w-low:has(.w-pair:not(.none)) .w-map figcaption::after{content:' · tap for the OPC charts'}.w-pair[data-taps='1'] .w-chart.main figcaption::after,.w-pair.one .w-chart.main figcaption::after{content:' · tap for the map'}}
+@media (prefers-color-scheme: dark){.watch button{background:#1c2834}.w-s.on{background:#6b5310;color:#fff}}
+</style></head><body><main>
+<p class="nav"><a href="../index.html">Briefing</a> · <a href="../ai.html">AI</a> · <a href="../ai.html#timeline">Timeline</a> · <a href="../timeline.html">Archive</a> · <b>Listen</b> · <a href="../shilshole.html">Shilshole</a> · <a href="../compare.html">Compare</a> · <a href="../vi.html">Vancouver Is.</a> · <a href="../sea.html">Text</a> · <a href="../guide.html">Guide</a></p>
+<h2>Listen to the Salish Sea marine briefing</h2>
+<p class="sub" id="sub"></p>
+<p class="ai-note"><b>AI-generated audio.</b> Written and read by AI from this build's sources; not an official forecast and it can be wrong. Check the <a href="../index.html#sources">source documents linked in the briefing</a> before you go out.</p>
+<section class="watch" id="watch" hidden>
+  <div class="w-stage" id="w-stage"><div class="w-cap" id="w-cap"></div></div>
+  <div class="w-meta"><span id="w-title"></span><span id="w-credit"></span></div>
+  <div class="row"><button id="w-toggle">Hide pictures</button><button id="w-caps">Captions on</button>
+    <button id="w-rec" title="Record the pictures and the audio as a video file, in this browser">Save as video</button></div>
+</section>
+<div class="listen" id="listen">
+  <audio id="au" preload="metadata"></audio>
+  <div class="row">
+    <button class="play" id="play" aria-label="Play">▶ Play</button>
+    <button id="back" aria-label="Back 15 seconds">↺ 15</button>
+    <button id="fwd" aria-label="Forward 30 seconds">30 ↻</button>
+    <span class="time" id="time">0:00 / 0:00</span>
+  </div>
+  <div class="bar" id="bar" role="slider" aria-label="Position" tabindex="0">
+    <div class="track"></div><div class="fill" id="fill"></div><div id="ticks"></div><div class="knob" id="knob"></div>
+  </div>
+  <div class="chap-now" id="now"></div>
+  <div class="chaps" id="chaps"></div>
+  <div class="row" style="margin-top:8px"><span class="speed" id="speed">Speed </span></div>
+  <details class="tx"><summary>Transcript</summary><div id="tx"></div></details>
+  <p class="note">Written by local AI models from this build's sources checked in code and reviewed twice by a local model, once for the facts and once for the physics. Two voices: the forecaster covers the conditions and the week ahead; the coach covers what it means on the water. The warnings and the conditions and forecast are put together by code straight from the National Weather Service products, the stations and the models; the rest is written by AI.</p>
+</div>
+</main>
+<script>
+const B = {"built": "2026-12-26T15:55:05+00:00", "written": "2026-12-26T15:55:05+00:00", "file": "briefing-202612261601.m4a", "seconds": 561.4, "voices": ["af_heart", "am_michael"], "engine": "Kokoro", "full": true, "chapters": [{"title": "Introduction", "key": "intro", "start": 0.0, "voice": 0, "text": "This is the Salish Sea marine briefing for Saturday, 7:55 a.m. It is written and read by AI, from the National Weather Service forecasts, the observations, the models and the forecasters' discussions linked on the briefing page. It is not an official forecast, and it can be wrong: check those sources before you go out.", "sents": [{"t": 0.0, "e": 15.9, "text": "This is the Salish Sea marine briefing for Saturday, 7:55 a.m. It is written and read by AI, from the National Weather Service forecasts, the observations, the models and the forecasters' discussions linked on the briefing page.", "src": []}, {"t": 16.1, "e": 21.88, "text": "It is not an official forecast, and it can be wrong: check those sources before you go out.", "src": []}]}, {"title": "Warnings and watches", "key": "warnings", "start": 23.07, "voice": 0, "text": "Storm warning for the coast inside 10 miles and the coast out to 60 miles, until 2 p.m. today. Gale warning for Admiralty Inlet, the eastern Strait and 3 more zones, until 8 p.m. tonight. Small craft advisory for Puget Sound and Hood Canal, the coast inside 10 miles and the coast out to 60 miles, until 3 a.m. Sunday.", "sents": [{"t": 25.55, "e": 32.4, "text": "Storm warning for the coast inside 10 miles and the coast out to 60 miles, until 2 p.m. today.", "src": []}, {"t": 32.6, "e": 39.23, "text": "Gale warning for Admiralty Inlet, the eastern Strait and 3 more zones, until 8 p.m. tonight.", "src": []}, {"t": 39.42, "e": 49.25, "text": "Small craft advisory for Puget Sound and Hood Canal, the coast inside 10 miles and the coast out to 60 miles, until 3 a.m. Sunday.", "src": []}]}, {"title": "Conditions and forecast", "key": "conditions", "start": 50.45, "voice": 0, "text": "Puget Sound and Admiralty Inlet: At 7:00 this morning, the stations measured 2 to 19 knots, mostly southeast. The models' strongest, at the windiest station in the area, is south 26 to 32 knots, gusts to 42, this morning through this afternoon. The zone forecast has 25 to 35 knots then. The models had up to 31 knots for this part of the day, more than was measured, so they may be running strong. The Strait of Juan de Fuca: At 7:10 this morning, the stations measured 21 to 38 knots, mostly southeast, gusts to 48. The models' strongest, at the windiest station in the area, is south 29 to 37 knots, gusts to 44, this morning through this afternoon. The zone forecast has 30 to 40 knots then. The San Juans and northern waters: At 7:00 this morning, the stations measured 8 to 33 knots, mostly south, gusts to 40. The models' strongest, at the windiest station in the area, is southeast 33 to 35 knots, gusts to 47, this morning. The zone forecast has 25 to 35 knots then. On the coast from Cape Flattery to James Island: today, south wind 35 to 45 knots, veering to SW late. Seas 13 to 18 feet, building to 18 to 23 feet this afternoon; tonight, southwest wind 20 to 30 knots, becoming south 15 to 20 knots after midnight. Seas 18 to 23 feet, subsiding to 15 to 20 feet after midnight. Offshore, 60 to 250 miles out: hurricane force wind warning; storm warning. Since yesterday evening's briefing, the timeline has changed: the strong easterly push is no longer forecast; the warm front is no longer forecast; the stalled cold front is no longer forecast; and the elongated frontal system now comes about 18 hours later.", "sents": [{"t": 53.08, "e": 62.12, "text": "Puget Sound and Admiralty Inlet: At 7:00 this morning, the stations measured 2 to 19 knots, mostly southeast.", "src": []}, {"t": 62.33, "e": 72.15, "text": "The models' strongest, at the windiest station in the area, is south 26 to 32 knots, gusts to 42, this morning through this afternoon.", "src": []}, {"t": 72.35, "e": 76.53, "text": "The zone forecast has 25 to 35 knots then.", "src": []}, {"t": 76.72, "e": 83.62, "text": "The models had up to 31 knots for this part of the day, more than was measured, so they may be running strong.", "src": []}, {"t": 83.83, "e": 93.75, "text": "The Strait of Juan de Fuca: At 7:10 this morning, the stations measured 21 to 38 knots, mostly southeast, gusts to 48.", "src": []}, {"t": 93.95, "e": 104.08, "text": "The models' strongest, at the windiest station in the area, is south 29 to 37 knots, gusts to 44, this morning through this afternoon.", "src": []}, {"t": 104.28, "e": 107.72, "text": "The zone forecast has 30 to 40 knots then.", "src": []}, {"t": 107.92, "e": 118.25, "text": "The San Juans and northern waters: At 7:00 this morning, the stations measured 8 to 33 knots, mostly south, gusts to 40.", "src": []}, {"t": 118.45, "e": 127.53, "text": "The models' strongest, at the windiest station in the area, is southeast 33 to 35 knots, gusts to 47, this morning.", "src": []}, {"t": 127.72, "e": 131.9, "text": "The zone forecast has 25 to 35 knots then.", "src": []}, {"t": 132.1, "e": 140.68, "text": "On the coast from Cape Flattery to James Island: today, S wind 35 to 45 kt, veering to SW late.", "src": []}, {"t": 140.88, "e": 153.35, "text": "Seas 13 to 18 ft, building to 18 to 23 ft this afternoon; tonight, SW wind 20 to 30 kt, becoming S 15 to 20 kt after midnight.", "src": []}, {"t": 153.55, "e": 159.3, "text": "Seas 18 to 23 ft, subsiding to 15 to 20 ft after midnight.", "src": []}, {"t": 159.5, "e": 165.72, "text": "Offshore, 60 to 250 miles out: hurricane force wind warning; storm warning.", "src": []}, {"t": 165.93, "e": 183.8, "text": "Since yesterday evening's briefing, the timeline has changed: the strong easterly push is no longer forecast; the warm front is no longer forecast; the stalled cold front is no longer forecast; and the elongated frontal system now comes about 18 hours later.", "src": []}]}, {"title": "Synoptic: the week ahead", "key": "synoptic", "start": 185.0, "voice": 0, "text": "The week opens with a broad upper level trough over the northeast Pacific steering a rapidly deepening surface low toward Haida Gwaii, as the Seattle forecasters note. Michael Snyder describes this rapidly deepening system near nine hundred fifty millibars tracking northward off the coast Saturday, driving strong winds and coastal flooding. A vigorous cold front crosses the waters Saturday as easterly gap flow peaks across the strait and sound, while coastal seas build to twenty to thirty five feet. The Seattle forecasters expect a transient upper level ridge to build from early Sunday through Monday morning, bringing a brief period of benign conditions. Unsettled weather returns Monday as the next disturbance arrives and an elongated frontal system continues through the week. Systems will spin out every twenty four to thirty six hours while the upper trough persists. The pattern remains active through the middle of the week as the trough continues to drive systems eastward before shifting south late in the period. The official forecast has shifted significantly from an initially weak Christmas system to a deep low with strong winds, raising Saturday strait waters from twenty five to thirty five knots to thirty to forty knots, though coastal Sunday settled after rising sharply. That's the big picture. Now, how it plays out on our waters, and why.", "sents": [{"t": 188.3, "e": 199.12, "text": "The week opens with a broad upper level trough over the northeast Pacific steering a rapidly deepening surface low toward Haida Gwaii, as the Seattle forecasters note.", "src": ["AFD"]}, {"t": 199.32, "e": 210.45, "text": "Michael Snyder describes this rapidly deepening system near nine hundred fifty millibars tracking northward off the coast Saturday, driving strong winds and coastal flooding.", "src": ["AFD", "SNYDER1", "SNYDER2", "DAY-SAT"]}, {"t": 210.65, "e": 221.12, "text": "A vigorous cold front crosses the waters Saturday as easterly gap flow peaks across the strait and sound, while coastal seas build to twenty to thirty five feet.", "src": ["DAY-SAT"]}, {"t": 221.32, "e": 231.35, "text": "The Seattle forecasters expect a transient upper level ridge to build from early Sunday through Monday morning, bringing a brief period of benign conditions.", "src": ["AFD", "DAY-SUN"]}, {"t": 231.55, "e": 239.65, "text": "Unsettled weather returns Monday as the next disturbance arrives and an elongated frontal system continues through the week.", "src": ["DAY-MON"]}, {"t": 239.85, "e": 245.57, "text": "Systems will spin out every twenty four to thirty six hours while the upper trough persists.", "src": ["AFD"]}, {"t": 245.78, "e": 254.72, "text": "The pattern remains active through the middle of the week as the trough continues to drive systems eastward before shifting south late in the period.", "src": ["DAY-MON"]}, {"t": 254.93, "e": 272.05, "text": "The official forecast has shifted significantly from an initially weak Christmas system to a deep low with strong winds, raising Saturday strait waters from twenty five to thirty five knots to thirty to forty knots, though coastal Sunday settled after rising sharply.", "src": ["REVIEW", "DAY-SAT", "DAY-SUN"]}, {"t": 272.25, "e": 274.15, "text": "That's the big picture.", "src": []}, {"t": 274.35, "e": 277.35, "text": "Now, how it plays out on our waters, and why.", "src": []}]}, {"title": "Regional", "key": "regional", "start": 278.55, "voice": 1, "text": "Ahead of the approaching Pacific system, higher pressure over land than offshore establishes a negative gradient along the Puget Sound axis, which pushes southerly winds up the basin. Once the cold front moves through Saturday morning, pressure will stop falling and begin climbing, turning the gradient to drive westerlies behind the system. The pressure difference along the strait channel accelerates air toward the West Entrance, creating easterly gap flow that strengthens as it exits the channel. Behind the passing front, rising pressure will establish a marine push driving westerlies across the waters, matching the zone forecast expectations for the coming days.", "sents": [{"t": 281.1, "e": 293.95, "text": "Ahead of the approaching Pacific system, higher pressure over land than offshore establishes a negative gradient along the Puget Sound axis, which pushes southerly winds up the basin.", "src": ["DISCUSSION"]}, {"t": 294.15, "e": 304.85, "text": "Once the cold front moves through Saturday morning, pressure will stop falling and begin climbing, turning the gradient to drive westerlies behind the system.", "src": ["DISCUSSION", "GRADIENTS"]}, {"t": 305.05, "e": 315.85, "text": "The pressure difference along the strait channel accelerates air toward the West Entrance, creating easterly gap flow that strengthens as it exits the channel.", "src": ["DISCUSSION", "AFD"]}, {"t": 316.05, "e": 328.25, "text": "Behind the passing front, rising pressure will establish a marine push driving westerlies across the waters, matching the zone forecast expectations for the coming days.", "src": ["ZONES", "DISCUSSION"]}]}, {"title": "Mesoscale and local", "key": "local", "start": 329.45, "voice": 1, "text": "Terrain and the shape of the waters turn that pressure pattern into wind by channeling air along the basins, as the discussion notes. In Puget Sound, the zone forecast calls for southerlies around twenty knots today easing to fifteen tonight, while models project peaks near thirty knots Saturday morning at Kelp Reefs and may be running strong compared to this morning's measured two to nineteen knots from WIND FACTS. The models diverge on timing and magnitude at Race Rocks in the strait and San Juans, where stations report eight to thirty three knots mostly south matching the zone forecast of twenty five to thirty five knots. A knowledge card explains that the strait acts as a sea level gap where the along channel pressure difference turns a cross mountain gradient into wind blowing straight down the axis, accelerating toward the exit at roughly ten knots per millibar. On the coast, sustained winds reach thirty five knots at La Push with gusts to forty three. The zone forecast calls for south winds thirty five to forty five knots today veering southwest late, while models show peaks near forty two knots Saturday morning at Cape Elizabeth and a separate event Sunday evening.", "sents": [{"t": 333.18, "e": 342.45, "text": "Terrain and the shape of the waters turn that pressure pattern into wind by channeling air along the basins, as the discussion notes.", "src": ["DISCUSSION"]}, {"t": 342.65, "e": 361.82, "text": "In Puget Sound, the zone forecast calls for southerlies around twenty knots today easing to fifteen tonight, while models project peaks near thirty knots Saturday morning at Kelp Reefs and may be running strong compared to this morning's measured two to nineteen knots from WIND FACTS.", "src": ["MODELS", "WIND FACTS"]}, {"t": 362.02, "e": 376.82, "text": "The models diverge on timing and magnitude at Race Rocks in the strait and San Juans, where stations report eight to thirty three knots mostly south matching the zone forecast of twenty five to thirty five knots.", "src": ["OBSERVED", "ZONES"]}, {"t": 377.02, "e": 393.65, "text": "A knowledge card explains that the strait acts as a sea level gap where the along channel pressure difference turns a cross mountain gradient into wind blowing straight down the axis, accelerating toward the exit at roughly ten knots per millibar.", "src": ["CARD strait-gap-flow"]}, {"t": 393.85, "e": 400.3, "text": "On the coast, sustained winds reach thirty five knots at La Push with gusts to forty three.", "src": ["OBSERVED"]}, {"t": 400.5, "e": 415.45, "text": "The zone forecast calls for south winds thirty five to forty five knots today veering southwest late, while models show peaks near forty two knots Saturday morning at Cape Elizabeth and a separate event Sunday evening.", "src": ["MODELS", "ZONES"]}]}, {"title": "Seen this before", "key": "seen_before", "start": 416.65, "voice": 1, "text": "Today shares a defining feature with sixteen December two thousand twenty five: a steep Port Townsend pressure fall paired with a negative Sound gradient that drives southerly flow up Puget Sound while a deep offshore low forces easterlies down the strait. Both days produce strong gap aligned winds exceeding thirty knots ahead of the front. The twelve December two thousand twenty and eight December two thousand ten cases differ markedly with gentler pressure falls yielding only moderate breezes rather than today's vigorous push. Measured conditions in the twenty twenty five case reached twenty nine knots from the southeast at Port Townsend, confirming that gale force conditions persisted through the eastern strait as frontal systems cascaded through. This suggests today's steep coastal inland drop will drive similarly vigorous gap aligned winds, matching the deeper low more closely than the gentler cases.", "sents": [{"t": 420.15, "e": 438.05, "text": "Today shares a defining feature with sixteen December two thousand twenty five: a steep Port Townsend pressure fall paired with a negative Sound gradient that drives southerly flow up Puget Sound while a deep offshore low forces easterlies down the strait.", "src": ["SIMILAR"]}, {"t": 438.25, "e": 444.4, "text": "Both days produce strong gap aligned winds exceeding thirty knots ahead of the front.", "src": ["SIMILAR"]}, {"t": 444.6, "e": 458.7, "text": "The twelve December two thousand twenty and eight December two thousand ten cases differ markedly with gentler pressure falls yielding only moderate breezes rather than today's vigorous push.", "src": ["SIMILAR"]}, {"t": 458.9, "e": 473.77, "text": "Measured conditions in the twenty twenty five case reached twenty nine knots from the southeast at Port Townsend, confirming that gale force conditions persisted through the eastern strait as frontal systems cascaded through.", "src": ["SIMILAR"]}, {"t": 473.98, "e": 485.62, "text": "This suggests today's steep coastal inland drop will drive similarly vigorous gap aligned winds, matching the deeper low more closely than the gentler cases.", "src": ["SIMILAR"]}]}, {"title": "On the water", "key": "on_the_water", "start": 486.82, "voice": 1, "text": "Keep an eye on the Port Townsend to Tacoma pressure difference dropping below minus one point zero millibars as the low approaches, since that tighter gradient will boost the southerly flow up the sound. Coastal stations will show a quick turn from southeast to south or southwest when the front moves through. A strong frontal system crossing the region Saturday morning will bring widespread easterly winds gusting to twenty to thirty miles per hour. Once the front passes, pressure will stop dropping and begin climbing, turning the wind toward the southwest or west as described in the cold front knowledge card. The cold front knowledge card notes that when the sea surface sits more than thirteen degrees warmer than the air at eight hundred fifty millibars, the lower atmosphere becomes unstable enough to trigger showers. Pressure will level off and then rise as the system moves through, shifting the gradient to drive westerlies behind it. That's the briefing. Every source is linked on the briefing page.", "sents": [{"t": 489.02, "e": 502.93, "text": "Keep an eye on the Port Townsend to Tacoma pressure difference dropping below minus one point zero millibars as the low approaches, since that tighter gradient will boost the southerly flow up the sound.", "src": ["DISCUSSION"]}, {"t": 503.12, "e": 510.2, "text": "Coastal stations will show a quick turn from southeast to south or southwest when the front moves through.", "src": ["CARD cold-front"]}, {"t": 510.4, "e": 520.45, "text": "A strong frontal system crossing the region Saturday morning will bring widespread easterly winds gusting to twenty to thirty miles per hour.", "src": ["AFD"]}, {"t": 520.65, "e": 531.75, "text": "Once the front passes, pressure will stop dropping and begin climbing, turning the wind toward the southwest or west as described in the cold front knowledge card.", "src": ["CARD cold-front"]}, {"t": 531.95, "e": 545.85, "text": "The cold front knowledge card notes that when the sea surface sits more than thirteen degrees warmer than the air at eight hundred fifty millibars, the lower atmosphere becomes unstable enough to trigger showers.", "src": ["CARD cold-front"]}, {"t": 546.05, "e": 554.42, "text": "Pressure will level off and then rise as the system moves through, shifting the gradient to drive westerlies behind it.", "src": ["DISCUSSION"]}, {"t": 554.62, "e": 556.6, "text": "That's the briefing.", "src": []}, {"t": 556.8, "e": 560.17, "text": "Every source is linked on the briefing page.", "src": []}]}]};
+const au = document.getElementById("au"), $ = id => document.getElementById(id);
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const dur = () => au.duration || B.seconds;
+au.src = B.file;
+const built = new Date(B.written || B.built);
+$("sub").textContent = (B.full ? "" : B.chapters.length <= 3 ? "Conditions only this time · " : "Some chapters not available this time · ") + `Written ${built.toLocaleString([], {weekday: "short", hour: "numeric", minute: "2-digit"})} · ${fmt(B.seconds)} · ${B.chapters.length} chapters`;
+const KEY = "salish-audio:" + B.built;
+// chapters: buttons, ticks, transcript
+B.chapters.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.innerHTML = `${c.title}<small>${fmt(c.start)}</small>`;
+  b.onclick = () => { au.currentTime = c.start + 0.01; au.play(); };
+  $("chaps").append(b);
+  if (i) { const t = document.createElement("div"); t.className = "tick"; t.style.left = (100 * c.start / B.seconds) + "%"; t.title = c.title; $("ticks").append(t); }
+  const s = document.createElement("section");
+  const role = !B.voices ? "" : `<span class="role">${c.voice === 0 ? "Forecaster" : "Coach"}</span>`;
+  s.innerHTML = `<h3>${c.title} <small>${fmt(c.start)}</small>${role}</h3>` + c.text.split(/(?<=[.!?])\s+(?=[A-Z])/).reduce((a, x, k) => {
+    (a[Math.floor(k / 4)] ??= []).push(x); return a; }, []).map(p => `<p>${p.join(" ")}</p>`).join("");
+  s.querySelector("h3").onclick = () => { au.currentTime = c.start + 0.01; au.play(); };
+  $("tx").append(s);
+});
+const chapAt = t => B.chapters.reduce((k, c, i) => t >= c.start ? i : k, 0);
+// speed
+const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
+let rate = +localStorage.getItem("salish-audio:rate") || 1;
+SPEEDS.forEach(r => { const b = document.createElement("button"); b.textContent = r + "×"; b.dataset.r = r;
+  b.onclick = () => setRate(r); $("speed").append(b); });
+function setRate(r) { rate = r; au.playbackRate = r; localStorage.setItem("salish-audio:rate", r);
+  $("speed").querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.r === r)); }
+setRate(rate);
+// transport
+$("play").onclick = () => au.paused ? au.play() : au.pause();
+$("back").onclick = () => au.currentTime = Math.max(0, au.currentTime - 15);
+$("fwd").onclick = () => au.currentTime = Math.min(dur(), au.currentTime + 30);
+au.onplay = au.onpause = () => { $("play").textContent = au.paused ? "▶ Play" : "❚❚ Pause"; };
+au.onloadedmetadata = () => { if (au.dataset.rec) return; au.playbackRate = rate; const p = +localStorage.getItem(KEY); if (p > 5 && p < dur() - 5) au.currentTime = p; draw(); };
+au.onratechange = () => { if (!au.dataset.rec && au.playbackRate !== rate) au.playbackRate = rate; };   // a recording plays at 1x (watch.js)
+let last = -1;
+function draw() {
+  const t = au.currentTime, f = 100 * t / dur();
+  $("fill").style.width = f + "%"; $("knob").style.left = f + "%";
+  $("time").textContent = `${fmt(t)} / ${fmt(dur())}`;
+  const k = chapAt(t);
+  if (k !== last) {
+    last = k;
+    $("chaps").querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === k));
+    $("tx").querySelectorAll("section").forEach((s, i) => s.classList.toggle("on", i === k));
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({
+      title: B.chapters[k].title, artist: "Salish Sea marine briefing", album: $("sub").textContent});
+  }
+  $("now").textContent = `Chapter ${k + 1} of ${B.chapters.length}: ${B.chapters[k].title}`;
+}
+au.ontimeupdate = () => { draw(); localStorage.setItem(KEY, au.currentTime); };
+au.onended = () => localStorage.removeItem(KEY);
+// scrubbing (mouse, touch, keyboard)
+const bar = $("bar");
+const seekTo = e => { const r = bar.getBoundingClientRect(); au.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * dur(); draw(); };
+bar.onpointerdown = e => { bar.setPointerCapture(e.pointerId); seekTo(e); bar.onpointermove = seekTo; };
+bar.onpointerup = () => bar.onpointermove = null;
+bar.onkeydown = e => { if (e.key === "ArrowRight") au.currentTime += 5; if (e.key === "ArrowLeft") au.currentTime -= 5; };
+// lock-screen / headphone controls
+if ("mediaSession" in navigator) {
+  const ms = navigator.mediaSession;
+  ms.setActionHandler("seekbackward", () => $("back").click());
+  ms.setActionHandler("seekforward", () => $("fwd").click());
+  ms.setActionHandler("previoustrack", () => { const k = chapAt(au.currentTime); au.currentTime = B.chapters[au.currentTime - B.chapters[k].start > 3 ? k : Math.max(0, k - 1)].start; });
+  ms.setActionHandler("nexttrack", () => { const k = chapAt(au.currentTime); if (k + 1 < B.chapters.length) au.currentTime = B.chapters[k + 1].start; });
+}
+draw();
+</script>
+<script src="../assets/synoptic.js?v=202612261601" defer></script>
+<script src="../assets/watch.js?v=202612261601" defer></script></body></html>
