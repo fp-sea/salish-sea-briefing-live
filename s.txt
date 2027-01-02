@@ -1,0 +1,115 @@
+SALISH SEA - SHORT TEXT
+Education only, not for navigation.
+May have errors. Official forecast: NWS Seattle.
+Built Sat 2 Jan 08:00 PST.
+
+WARNINGS IN FORCE
+Gale Warning until Sun 04:00: Coastal Waters
+From Cape Flattery To James Island 10 To 60 Nm;
+Coastal Waters From Cape Flattery To James
+Island Out 10 Nm; West Entrance U.S. Waters
+Strait Of Juan De Fuca
+Gale Warning until Sun 10:00: Central U.S.
+Waters Strait Of Juan De Fuca; East Entrance
+U.S. Waters Strait Of Juan De Fuca
+Gale warning (offshore forecast): Cape Flattery
+to Cape Shoalwater between 150 NM and 250 NM
+offshore; Cape Flattery to Cape Shoalwater
+between 60 NM and 150 NM offshore
+Small Craft Advisory until Sat 12:00: Coastal
+Waters From Cape Flattery To James Island 10 To
+60 Nm; Coastal Waters From Cape Flattery To
+James Island Out 10 Nm
+Small Craft Advisory until Sun 10:00: Admiralty
+Inlet; Northern Inland Waters Including The San
+Juan Islands
+
+MODELS BY QUARTER: STRAIT OF JUAN DE FUCA
+kt; g = gust; direction from. Each model's
+strongest hourly wind in the quarter at any of
+the area's stations; NWS = the zone forecast's
+range (strongest zone). Ngt 0-6, Mor 6-12, Aft
+12-18, Eve 18-24 Pacific. '-' = beyond the
+model's run.
+        Sa Mor    Sa Aft    Sa Eve    Su Ngt
+HRRR    16g17 SE  24g26 SE  33g42 SE  34g44 E
+RRFS    15 SE     26g29 SE  30g36 SE  33g41 SE
+REFS    15 SE     25 SE     34 SE     33 SE
+NWS     5-20      5-20      20-35     20-35
+        Su Mor    Su Aft    Su Eve    Mo Ngt
+HRRR    28g37 S   25g28 W   26g30 S   35g44 SE
+RRFS    30g38 SE  23g28 S   20g22 SE  31g40 SE
+REFS    25 SE     19 S      19 SE     30 SE
+NWS     20-30     20-30     10-25     10-25
+
+MODELS BY QUARTER: PUGET SOUND & ADMIRALTY INLET
+        Sa Mor    Sa Aft    Sa Eve    Su Ngt
+HRRR    17g18 SE  22g25 S   22g28 SE  31g43 S
+RRFS    14g15 SE  21g27 S   18g26 SE  25g30 SE
+REFS    14 SE     20 S      24 SE     25 SE
+NWS     5-20      5-20      15-25     15-25
+        Su Mor    Su Aft    Su Eve    Mo Ngt
+HRRR    32g40 S   16g21 SW  26g34 S   26g32 SE
+RRFS    24g32 S   24g31 S   20g24 SW  17g26 S
+REFS    21 S      20 S      18 S      21 S
+NWS     20-30     20-30     10-20     10-20
+
+MODELS BY QUARTER: NORTHERN WATERS & SAN JUANS
+        Sa Mor    Sa Aft    Sa Eve    Su Ngt
+HRRR    15g16 SE  22g24 SE  28g33 SE  34g43 SE
+RRFS    13g15 S   24g27 SE  26g30 SE  31g36 E
+REFS    14 S      22 E      29 E      30 E
+NWS     5-15      5-15      15-25     15-25
+        Su Mor    Su Aft    Su Eve    Mo Ngt
+HRRR    26g36 S   18g20 S   24g29 SE  30g36 SE
+RRFS    28g38 SE  22g32 S   17g21 SE  25g32 SE
+REFS    24 SE     19 S      18 SE     26 SE
+NWS     20-25     20-25     10-15     10-15
+
+MODELS BY QUARTER: WASHINGTON COAST
+        Sa Mor    Sa Aft    Sa Eve    Su Ngt
+HRRR    21g22 SE  31g35 SE  38g46 SE  37g50 SE
+RRFS    20g22 SE  29g35 SE  35g42 SE  34g42 SE
+REFS    17 SE     33 SE     36 SE     33 SE
+NWS     5-30      5-30      25-35     25-35
+        Su Mor    Su Aft    Su Eve    Mo Ngt
+HRRR    26g28 W   17g18 SE  39g45 SE  40g49 SE
+RRFS    21g22 SE  18g22 S   24g26 SE  34g40 SE
+REFS    22 SW     19 SW     24 SE     34 SE
+NWS     10-25     10-25     10-30     10-30
+
+OBSERVED NOW
+Sound gradient (Port Townsend - Tacoma): -0.9
+hPa at Sat 06:42 (about 9 kt by the 10 kt per
+hPa rule: too weak a difference to set a
+direction)
+Race Rocks: 7 g8 kt N at 07:00; strongest in 24
+h 12 kt
+New Dungeness: 4 g6 kt N at 07:00; strongest in
+24 h 10 kt
+Smith Island: 5 g6 kt SE at 07:10; strongest in
+24 h 28 kt
+Port Townsend: 9 g10 kt SE at 06:48; strongest
+in 24 h 20 kt
+Point Wells: 3 kt SE at 06:50; strongest in 24 h
+8 kt
+West Point: 6 g10 kt SE at 07:10; strongest in
+24 h 12 kt
+Tacoma Met: 2 g4 kt SE at 07:00; strongest in 24
+h 7 kt
+Friday Harbor: 1 g3 kt NW at 06:36; strongest in
+24 h 12 kt
+Kelp Reefs: 10 g11 kt NW at 07:00; strongest in
+24 h 27 kt
+Bellingham Bay: 8 g8 kt NW at 06:50; strongest
+in 24 h 12 kt
+Halibut Bank: 2 g2 kt NW at 07:00; strongest in
+24 h 19 kt
+Destruction Island: 6 g7 kt at 07:00; strongest
+in 24 h 29 kt
+Cape Elizabeth: 10 g14 kt E at 07:10; strongest
+in 24 h 19 kt
+
+Full text (about 40 kB):
+fp-sea.github.io/salish-sea-briefing-live/sea.txt
+END OF SHORT TEXT

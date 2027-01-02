@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>Salish Sea weather</title>
+<meta name="description" content="Marine weather for Puget Sound, Admiralty Inlet, the Strait of Juan de Fuca and the San Juans, built twice a day.">
+<script>if(location.hash.length>1&&!/^#home-/.test(location.hash))location.replace('briefing.html'+location.hash)</script>
+<link rel="stylesheet" href="assets/site.css?v=6662f86ecf">
+<script>
+/* Runs BEFORE the stylesheet paints, on purpose: read the saved choices and
+   stamp them on <html> now. Deferred to the end of the body this would repaint
+   — a white flash on every navigation for a reader who chose dark, and the
+   explanatory prose appearing and then vanishing for one who chose compact.
+
+   ONE stored object, not one key per preference. Two mechanisms drift: they get
+   written from different places, cleared independently, and migrated by
+   whoever remembers. The legacy `theme` key is read once so nobody loses the
+   choice they already made. No stored theme means no attribute, which leaves
+   the page on prefers-color-scheme. */
+(function(){try{
+  var p={};
+  try{p=JSON.parse(localStorage.getItem('prefs')||'{}')||{};}catch(e){}
+  var t=p.theme||localStorage.getItem('theme');
+  if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);
+  if(p.compact)document.documentElement.classList.add('compact');
+}catch(e){}})();
+</script></head>
+<body class="home">
+<div class="masthead"><div class="wrap">
+  <button type="button" class="themetoggle" id="themetoggle" aria-label="Switch between light and dark">Dark</button>
+  <h1>Salish Sea weather</h1>
+  <p class="sub">Puget Sound, Admiralty Inlet, the Strait of Juan de Fuca and the northern inland waters</p>
+<p class="buildline"><strong>Built Sat 02 Jan 2027  08:00 PST</strong> ·
+    <span class="u-age" data-since="2027-01-02T16:00:06.483185+00:00" data-suffix="old">0 min old</span> · next build Sat 02 Jan 2027  19:40 PST</p>  <p class="edu-note"><b>For education only.</b> Not for navigation, passage planning or go/no-go decisions. Some of this is
+    produced with AI, and there will be errors. Rely on the original sources, starting with
+    <a href="https://forecast.weather.gov/shmrn.php?mz=pzz100">NWS Seattle</a>.</p>
+  <p class="zone-note">Times are Seattle time, PST (UTC−8), unless marked UTC or Z. Clocks in British Columbia read 1 hour later until Sun 14 Mar.</p>
+  <nav class="home-top" aria-label="Main pages"><a class="pri" href="briefing.html">Full briefing</a><a href="water.html">On the water</a><a href="shilshole.html">Shilshole</a><a href="ai.html#timeline">Timeline</a><a href="listen/">Listen</a><a href="guide.html">Guide</a><a href="sea.html">Text for a weak signal</a><a href="#home-all">All pages</a></nav>
+</div></div>
+
+<div class="wrap">
+    <div class="stale-alarm" hidden>
+      <strong>Out of date — do not rely on this page.</strong>
+      <div class="stale-list"></div>
+      <span class="stale-tail">Warnings and forecasts change faster than this. Go to
+      <a href="https://forecast.weather.gov/shmrn.php?mz=pzz100" target="_blank"
+         rel="noopener">the NWS marine forecast</a> instead.</span>
+    </div>
+    <div class="stale-note" >
+      <strong>Some sources are behind:</strong>
+      <span class="stale-list"><span>UW WRF-ARW
+      (not dated)</span></span>
+      The rest of the page is current. Upstream outages are common and this is
+      usually one of those rather than a fault here.
+    </div>
+    <div class="absent-note">
+      <strong>UW WRF not in this build:</strong>
+Puget Sound — UW's server did not return the frames; Northern waters — UW's server did not return the frames. Its panes are left out of the forecast maps; HRRR, RRFS and REFS are unaffected.
+    </div>
+
+    <details class="freshness" data-start="closed">
+      <summary>Product times and source freshness — <span class="fr-count">11 of 12</span> current</summary>
+    <table class="times manifest">
+      <tr><th>Report generated</th>
+        <td class="mf-age"><span class="u-age" data-since="2027-01-02T16:00:06.483185+00:00"
+          data-suffix="old">0 min old</span></td>
+        <td>Sat 02 Jan 2027  08:00 PST</td>
+        <td class="muted">2027-01-02 16:00 UTC</td>
+        <td class="muted"></td></tr>
+      <tr><th>Zone forecasts issued</th>
+        <td class="mf-age"><span class="u-age" data-since="2027-01-02T09:59:00+00:00"
+          data-suffix="old">6 h 01 m old</span></td>
+        <td>Sat 02 Jan 2027  01:59 PST</td>
+        <td class="muted">2027-01-02 09:59 UTC</td>
+        <td class="muted">NWS Seattle (CWFSEW)</td></tr>
+      <tr><th>AFD issued</th>
+        <td class="mf-age"><span class="u-age" data-since="2027-01-02T11:45:00+00:00"
+          data-suffix="old">4 h 15 m old</span></td>
+        <td>Sat 02 Jan 2027  03:45 PST</td>
+        <td class="muted">2027-01-02 11:45 UTC</td>
+        <td class="muted">NWS Seattle (AFDSEW)</td></tr>
+      <tr><th>High Seas Forecast issued</th>
+        <td class="mf-age"><span class="u-age" data-since="2027-01-02T11:45:00+00:00"
+          data-suffix="old">4 h 15 m old</span></td>
+        <td>Sat 02 Jan 2027  03:45 PST</td>
+        <td class="muted">2027-01-02 11:45 UTC</td>
+        <td class="muted">OPC</td></tr>
+      <tr><th>RRFS hourly run init</th>
+        <td class="mf-age"><span class="u-age" data-since="2027-01-02T13:00:00+00:00"
+          data-suffix="old">3 h 00 m old</span></td>
+        <td>Sat 02 Jan 2027  05:00 PST</td>
+        <td class="muted">2027-01-02 13:00 UTC</td>
+        <td class="muted">f001–f018 hourly · both domains</td></tr>
+      <tr><th>HRRR hourly run init</th>
+        <td class="mf-age"><span class="u-age" data-since="2027-01-02T14:00:00+00:00"
+          data-suffix="old">2 h 00 m old</span></td>
+        <td>Sat 02 Jan 2027  06:00 PST</td>
+        <td class="muted">2027-01-02 14:00 UTC</td>
+        <td class="muted">f000–f018 hourly · both domains</td></tr>
+      <tr><th>RRFS extended run init</th>
+        <td class="mf-age"><span class="u-age" data-since="2027-01-02T12:00:00+00:00"
+          data-suffix="old">4 h 00 m old</span></td>
+        <td>Sat 02 Jan 2027  04:00 PST</td>
+        <td class="muted">2027-01-02 12:00 UTC</td>
+        <td class="muted">f000–f084 hourly · both domains</td></tr>
+      <tr><th>HRRR extended run init</th>
+        <td class="mf-age"><span class="u-age" data-since="2027-01-02T12:00:00+00:00"
+          data-suffix="old">4 h 00 m old</span></td>
+        <td>Sat 02 Jan 2027  04:00 PST</td>
+        <td class="muted">2027-01-02 12:00 UTC</td>
+        <td class="muted">f000–f048 hourly · both domains</td></tr>
+      <tr><th>REFS ensemble run init</th>
+        <td class="mf-age"><span class="u-age" data-since="2027-01-02T12:00:00+00:00"
+          data-suffix="old">4 h 00 m old</span></td>
+        <td>Sat 02 Jan 2027  04:00 PST</td>
+        <td class="muted">2027-01-02 12:00 UTC</td>
+        <td class="muted">f001–f060 hourly · both domains</td></tr>
+    </table>
+      <table class="times">
+        <tr class="fr fr-stale fr-undated"
+            data-label="UW WRF-ARW" data-undated="1">
+          <th>UW WRF-ARW</th>
+          <td>not dated</td>
+          <td class="muted">expected within 24 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="NWS active marine alerts" data-critical="1"data-since="2027-01-02T15:40:10.782768+00:00" data-max-age="180">
+          <th>NWS active marine alerts</th>
+          <td><span class="u-age"
+            data-since="2027-01-02T15:40:10.782768+00:00" data-suffix="old">20 min old</span></td>
+          <td class="muted">expected within 3 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="Marine zone forecasts" data-critical="1"data-since="2027-01-02T09:59:00+00:00" data-max-age="720">
+          <th>Marine zone forecasts</th>
+          <td><span class="u-age"
+            data-since="2027-01-02T09:59:00+00:00" data-suffix="old">6 h 01 m old</span></td>
+          <td class="muted">expected within 12 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="Area Forecast Discussion"data-since="2027-01-02T11:45:00+00:00" data-max-age="720">
+          <th>Area Forecast Discussion</th>
+          <td><span class="u-age"
+            data-since="2027-01-02T11:45:00+00:00" data-suffix="old">4 h 15 m old</span></td>
+          <td class="muted">expected within 12 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="High Seas Forecast"data-since="2027-01-02T11:45:00+00:00" data-max-age="720">
+          <th>High Seas Forecast</th>
+          <td><span class="u-age"
+            data-since="2027-01-02T11:45:00+00:00" data-suffix="old">4 h 15 m old</span></td>
+          <td class="muted">expected within 12 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="Satellite and radar"data-since="2027-01-02T15:40:06.586146+00:00" data-max-age="360">
+          <th>Satellite and radar</th>
+          <td><span class="u-age"
+            data-since="2027-01-02T15:40:06.586146+00:00" data-suffix="old">20 min old</span></td>
+          <td class="muted">expected within 6 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="Lightning outlook"data-since="2027-01-02T15:42:31.030700+00:00" data-max-age="720">
+          <th>Lightning outlook</th>
+          <td><span class="u-age"
+            data-since="2027-01-02T15:42:31.030700+00:00" data-suffix="old">18 min old</span></td>
+          <td class="muted">expected within 12 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="HRRR / RRFS wind"data-since="2027-01-02T15:40:06.718482+00:00" data-max-age="720">
+          <th>HRRR / RRFS wind</th>
+          <td><span class="u-age"
+            data-since="2027-01-02T15:40:06.718482+00:00" data-suffix="old">20 min old</span></td>
+          <td class="muted">expected within 12 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="OPC surface analysis"data-since="2027-01-02T15:12:00+00:00" data-max-age="720">
+          <th>OPC surface analysis</th>
+          <td><span class="u-age"
+            data-since="2027-01-02T15:12:00+00:00" data-suffix="old">48 min old</span></td>
+          <td class="muted">expected within 12 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="SSCOFS currents"data-since="2027-01-02T09:00:00+00:00" data-max-age="1440">
+          <th>SSCOFS currents</th>
+          <td><span class="u-age"
+            data-since="2027-01-02T09:00:00+00:00" data-suffix="old">7 h 00 m old</span></td>
+          <td class="muted">expected within 24 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="Sea surface temperature"data-since="2027-01-02T14:49:39Z" data-max-age="360">
+          <th>Sea surface temperature</th>
+          <td><span class="u-age"
+            data-since="2027-01-02T14:49:39Z" data-suffix="old">70 min old</span></td>
+          <td class="muted">expected within 6 h</td>
+        </tr>
+        <tr class="fr"
+            data-label="PNW Weather Watch discussion"data-since="2027-01-01T18:08:10+00:00" data-max-age="2160">
+          <th>PNW Weather Watch discussion</th>
+          <td><span class="u-age"
+            data-since="2027-01-01T18:08:10+00:00" data-suffix="old">21 h 52 m old</span></td>
+          <td class="muted">expected within 36 h</td>
+        </tr>
+      </table>
+    <p class="muted upd">This page rebuilds automatically twice a day, next at
+<strong>Sat 02 Jan 2027  19:40 PST</strong> and <strong>Sun 03 Jan 2027  07:40 PST</strong>,
+      and a build takes about 45 minutes. The <em>Report generated</em>
+      time above is when this copy was made.</p>
+    </details><section id="home-now">
+  <h2>Now</h2>
+  <div class="issued home-issued"><strong>Issued by NWS</strong>
+    <ul>      <li class="lv-gale"><span class="lv-tag">gale</span> <b>Gale warning</b>: Cape Flattery to Cape Shoalwater, 60-150 nm offshore; Cape Flattery to Cape Shoalwater, 150-250 nm offshore; Coastal waters 0-10 nm; Waters 10-60 nm offshore; Strait of Juan de Fuca - West Entrance; Strait of Juan de Fuca - Central; Strait of Juan de Fuca - East Entrance</li>      <li class="lv-sca"><span class="lv-tag">sca</span> <b>Small craft advisory</b>: Admiralty Inlet; Northern Inland Waters including the San Juan Islands; Coastal waters 0-10 nm; Waters 10-60 nm offshore</li>    </ul>
+    <p class="muted">Times for each zone are in the <a href="briefing.html">full briefing</a>.</p></div>
+    <div class="glance" data-glance hidden>
+      <div class="glance-head"><strong>At a glance</strong>
+        <span class="muted">worst case anywhere in Puget Sound, Admiralty, the
+          Strait and the northern waters, <span class="glance-period"></span></span></div>
+      <div class="glance-tiles"></div>
+    </div>
+    <script type="application/json" data-glance-data>[{"label": "TODAY", "starts_local": "2027-01-02T06:00:00-08:00", "is_night": false, "wind_kt": 20, "wind_zone": "PZZ134", "wind_zone_name": "Admiralty Inlet", "wind_level": null, "wind_key": null, "gust_kt": null, "gust_zone": null, "gust_zone_name": null, "seas_ft": 5.0, "seas_zone": "PZZ130", "seas_zone_name": "Strait of Juan de Fuca - West Entrance", "seas_kind": "seas", "vis": "Patchy dense fog this morning", "vis_zone": "PZZ135", "vis_zone_name": "Puget Sound and Hood Canal", "outside_wind_kt": 45, "outside_wind_zone": "PZZ900", "outside_seas_ft": 15.0, "outside_seas_zone": "PZZ900"}, {"label": "TONIGHT", "starts_local": "2027-01-02T18:00:00-08:00", "is_night": true, "wind_kt": 35, "wind_zone": "PZZ132", "wind_zone_name": "Strait of Juan de Fuca - East Entrance", "wind_level": "gale force", "wind_key": "gale", "gust_kt": 40, "gust_zone": "PZZ131", "gust_zone_name": "Strait of Juan de Fuca - Central", "seas_ft": 8.0, "seas_zone": "PZZ130", "seas_zone_name": "Strait of Juan de Fuca - West Entrance", "seas_kind": "seas", "vis": null, "vis_zone": null, "vis_zone_name": null, "outside_wind_kt": 40, "outside_wind_zone": "PZZ800", "outside_seas_ft": 17.0, "outside_seas_zone": "PZZ800"}, {"label": "SUN", "starts_local": "2027-01-03T06:00:00-08:00", "is_night": false, "wind_kt": 30, "wind_zone": "PZZ134", "wind_zone_name": "Admiralty Inlet", "wind_level": "small craft", "wind_key": "sca", "gust_kt": null, "gust_zone": null, "gust_zone_name": null, "seas_ft": 7.0, "seas_zone": "PZZ130", "seas_zone_name": "Strait of Juan de Fuca - West Entrance", "seas_kind": "seas", "vis": null, "vis_zone": null, "vis_zone_name": null, "outside_wind_kt": 25, "outside_wind_zone": "PZZ150", "outside_seas_ft": 19.0, "outside_seas_zone": "PZZ900"}, {"label": "SUN NIGHT", "starts_local": "2027-01-03T18:00:00-08:00", "is_night": true, "wind_kt": 25, "wind_zone": "PZZ132", "wind_zone_name": "Strait of Juan de Fuca - East Entrance", "wind_level": "small craft", "wind_key": "sca", "gust_kt": null, "gust_zone": null, "gust_zone_name": null, "seas_ft": 8.0, "seas_zone": "PZZ130", "seas_zone_name": "Strait of Juan de Fuca - West Entrance", "seas_kind": "seas", "vis": null, "vis_zone": null, "vis_zone_name": null, "outside_wind_kt": 30, "outside_wind_zone": "PZZ170", "outside_seas_ft": 18.0, "outside_seas_zone": "PZZ900"}, {"label": "MON", "starts_local": "2027-01-04T06:00:00-08:00", "is_night": false, "wind_kt": 40, "wind_zone": "PZZ132", "wind_zone_name": "Strait of Juan de Fuca - East Entrance", "wind_level": "gale force", "wind_key": "gale", "gust_kt": 45, "gust_zone": "PZZ131", "gust_zone_name": "Strait of Juan de Fuca - Central", "seas_ft": 10.0, "seas_zone": "PZZ130", "seas_zone_name": "Strait of Juan de Fuca - West Entrance", "seas_kind": "seas", "vis": null, "vis_zone": null, "vis_zone_name": null, "outside_wind_kt": 40, "outside_wind_zone": "PZZ800", "outside_seas_ft": 20.0, "outside_seas_zone": "PZZ170"}, {"label": "MON NIGHT", "starts_local": "2027-01-04T18:00:00-08:00", "is_night": true, "wind_kt": 30, "wind_zone": "PZZ132", "wind_zone_name": "Strait of Juan de Fuca - East Entrance", "wind_level": "small craft", "wind_key": "sca", "gust_kt": null, "gust_zone": null, "gust_zone_name": null, "seas_ft": 8.0, "seas_zone": "PZZ130", "seas_zone_name": "Strait of Juan de Fuca - West Entrance", "seas_kind": "seas", "vis": null, "vis_zone": null, "vis_zone_name": null, "outside_wind_kt": 30, "outside_wind_zone": "PZZ800", "outside_seas_ft": 20.0, "outside_seas_zone": "PZZ800"}, {"label": "TUE", "starts_local": "2027-01-05T06:00:00-08:00", "is_night": false, "wind_kt": 35, "wind_zone": "PZZ132", "wind_zone_name": "Strait of Juan de Fuca - East Entrance", "wind_level": "gale force", "wind_key": "gale", "gust_kt": null, "gust_zone": null, "gust_zone_name": null, "seas_ft": 8.0, "seas_zone": "PZZ130", "seas_zone_name": "Strait of Juan de Fuca - West Entrance", "seas_kind": "seas", "vis": null, "vis_zone": null, "vis_zone_name": null, "outside_wind_kt": 30, "outside_wind_zone": "PZZ150", "outside_seas_ft": 18.0, "outside_seas_zone": "PZZ170"}, {"label": "TUE NIGHT", "starts_local": "2027-01-05T18:00:00-08:00", "is_night": true, "wind_kt": 30, "wind_zone": "PZZ134", "wind_zone_name": "Admiralty Inlet", "wind_level": "small craft", "wind_key": "sca", "gust_kt": null, "gust_zone": null, "gust_zone_name": null, "seas_ft": 6.0, "seas_zone": "PZZ132", "seas_zone_name": "Strait of Juan de Fuca - East Entrance", "seas_kind": "waves", "vis": null, "vis_zone": null, "vis_zone_name": null, "outside_wind_kt": 30, "outside_wind_zone": "PZZ150", "outside_seas_ft": 18.0, "outside_seas_zone": "PZZ170"}, {"label": "WED", "starts_local": "2027-01-06T06:00:00-08:00", "is_night": false, "wind_kt": 20, "wind_zone": "PZZ134", "wind_zone_name": "Admiralty Inlet", "wind_level": null, "wind_key": null, "gust_kt": null, "gust_zone": null, "gust_zone_name": null, "seas_ft": 8.0, "seas_zone": "PZZ130", "seas_zone_name": "Strait of Juan de Fuca - West Entrance", "seas_kind": "seas", "vis": null, "vis_zone": null, "vis_zone_name": null, "outside_wind_kt": 30, "outside_wind_zone": "PZZ900", "outside_seas_ft": 20.0, "outside_seas_zone": "PZZ170"}, {"label": "WED NIGHT", "starts_local": "2027-01-06T18:00:00-08:00", "is_night": true, "wind_kt": 25, "wind_zone": "PZZ130", "wind_zone_name": "Strait of Juan de Fuca - West Entrance", "wind_level": "small craft", "wind_key": "sca", "gust_kt": null, "gust_zone": null, "gust_zone_name": null, "seas_ft": 9.0, "seas_zone": "PZZ130", "seas_zone_name": "Strait of Juan de Fuca - West Entrance", "seas_kind": "seas", "vis": null, "vis_zone": null, "vis_zone_name": null, "outside_wind_kt": 30, "outside_wind_zone": "PZZ800", "outside_seas_ft": 20.0, "outside_seas_zone": "PZZ170"}]</script>
+    <script type="application/json" data-ltg-glance>{"t0":"2027-01-02T15:00:00+00:00","areas":[{"label":"Puget Sound & Admiralty Inlet","ranks":[0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,2,2,2,2,1,0,0,1,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,1,1,2,2,2,3,2,2,2,2,2,2,2,0],"src":["gridpoint","gridpoint","gridpoint","gridpoint","refs","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","rrfs","refs","rrfs","rrfs","rrfs","rrfs","gridpoint","gridpoint","hrrr","refs","refs","rrfs","refs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","gridpoint","gridpoint","gridpoint","gridpoint","refs","rrfs","refs","rrfs","rrfs","refs","rrfs","rrfs","refs","refs","refs","rrfs","rrfs","gridpoint"],"alert":false,"alert_text":null},{"label":"The Strait","ranks":[1,1,0,0,1,1,0,0,0,0,0,1,1,0,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,2,2,2,2,2,3,3,2,2,2,3,2,2,1],"src":["hrrr","refs","gridpoint","gridpoint","refs","refs","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","rrfs","rrfs","gridpoint","rrfs","rrfs","rrfs","hrrr","rrfs","refs","rrfs","refs","refs","rrfs","rrfs","rrfs","refs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","hrrr","hrrr","hrrr","hrrr","rrfs","rrfs","rrfs","refs","refs","refs","rrfs","rrfs","rrfs","refs","refs","refs","rrfs","rrfs","refs","rrfs","rrfs","rrfs"],"alert":false,"alert_text":null},{"label":"Northern Waters","ranks":[0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0,1,1,1,2,2,2,2,2,2,1,1,2,2,2,2,1,2,1,1,1,1,0,0,0,0,0,1,1,2,2,2,2,2,2,2,2,1,1,0],"src":["gridpoint","gridpoint","refs","gridpoint","refs","refs","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","rrfs","rrfs","gridpoint","rrfs","rrfs","gridpoint","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","rrfs","refs","hrrr","hrrr","hrrr","rrfs","rrfs","refs","refs","rrfs","rrfs","rrfs","refs","gridpoint","gridpoint","gridpoint","gridpoint","gridpoint","refs","refs","refs","rrfs","rrfs","rrfs","rrfs","refs","refs","refs","rrfs","rrfs","gridpoint"],"alert":false,"alert_text":null}]}</script></section>
+
+<section id="home-sea">
+  <h2>Wind, current and sea</h2>
+  <p class="muted">Model forecasts, hour by hour, from the Washington coast to the north end of Vancouver Island. Tap a map to put the boat there, or drag her; the
+    figures and the 3D sea follow. Her bow shows her heading. Both maps zoom together.</p>
+  <div id="sm" class="sm" hidden data-root="maps/" data-v="1798904582" data-explorer="https://fp-sea.github.io/sea-state-explorer-live/northwest.html" data-stills="assets/sea/">
+    <div class="sm-bar"><button type="button" id="sm-prev" aria-label="Hour earlier">←</button><output id="sm-when"></output><button type="button" id="sm-next" aria-label="Hour later">→</button>
+      <input type="range" id="sm-t" min="0" max="1" step="1" value="0" aria-label="Time"><button type="button" id="sm-now">Now</button></div>
+    <div class="sm-bar"><label>Boat at <select id="sm-place"><option value="">where you put her</option><option value="48.09,-122.655">Admiralty Inlet</option><option value="48.17,-122.75">Point Wilson</option><option value="46088">New Dungeness</option><option value="48.25,-123.53">Race Rocks</option><option value="48.32,-124.1">Mid-Strait, off Pillar Point</option><option value="46087">Neah Bay</option><option value="48.41,-122.78">Rosario Strait, south entrance</option><option value="48.55,-123.2">Haro Strait</option><option value="48.95,-123.2">Strait of Georgia, south</option><option value="49.65,-124.55">Strait of Georgia, north</option><option value="46041">Washington coast</option><option value="46206">West of Vancouver Island</option><option value="46132">Off Brooks Peninsula</option><option value="47.69,-122.43">Shilshole Bay (no 3D sea)</option><option value="47.6,-122.42">Mid-Sound off Seattle (no 3D sea)</option></select></label>
+      <label>Show <select id="sm-area"><option value="">all waters</option><option value="boat">around the boat</option><option value="-125.3,47.0,-122.1,50.1">Salish Sea</option><option value="-129.2,48.2,-122.9,51.1">Vancouver Island</option><option value="-125.9,46.5,-123.9,48.6">Washington coast</option><option value="-124.9,48.0,-122.7,48.65">Strait of Juan de Fuca</option><option value="-122.95,47.95,-122.5,48.3">Admiralty Inlet</option><option value="-123.35,48.3,-122.5,48.85">San Juan Islands</option><option value="-123.6,48.75,-122.6,49.4">Strait of Georgia</option><option value="-122.95,47.1,-122.15,48.1">Puget Sound</option></select></label>
+      <span class="sm-zoom"><button type="button" id="sm-out" aria-label="Zoom out">−</button><button type="button" id="sm-inn" aria-label="Zoom in">+</button></span>
+      <button type="button" id="sm-move"></button></div>
+    <div class="sm-cols">
+      <div><h3>Wind</h3><div class="sm-map" id="sm-wind" role="group" aria-label="Wind map"><canvas class="sm-base"></canvas><canvas class="sm-flow"></canvas>
+        <button type="button" class="sm-boat" aria-label="The boat. Drag her, tap the map, or use the arrow keys"><svg viewBox="-22 -22 44 44" width="44" height="44" aria-hidden="true"><g><path class="sm-bow" d="M0-21.5 8-10.5H-8z"/><circle r="13"/><path d="M0-11.5C6-4 6.2 3 4 10H-4C-6.2 3-6-4 0-11.5z"/></g></svg></button>
+        <span class="sm-tip" hidden></span></div><div class="sm-key" aria-hidden="true"></div><p class="sm-fig" id="sm-fw" aria-live="polite"></p></div>
+      <div><h3><button type="button" id="sm-cur1" aria-pressed="true">Current</button><button type="button" id="sm-waves" aria-pressed="false">Waves</button></h3><div class="sm-map" id="sm-cur" role="group" aria-label="Current or wave map"><canvas class="sm-base"></canvas><canvas class="sm-flow"></canvas>
+        <button type="button" class="sm-boat" aria-label="The boat. Drag her, tap the map, or use the arrow keys"><svg viewBox="-22 -22 44 44" width="44" height="44" aria-hidden="true"><g><path class="sm-bow" d="M0-21.5 8-10.5H-8z"/><circle r="13"/><path d="M0-11.5C6-4 6.2 3 4 10H-4C-6.2 3-6-4 0-11.5z"/></g></svg></button>
+        <span class="sm-tip" hidden></span></div><div class="sm-key" aria-hidden="true"></div><p class="sm-fig" id="sm-fc" aria-live="polite"></p>
+        <p class="sm-warn" id="sm-cw"><strong>Narrow passes run much faster than this map shows</strong>: Dodd Narrows, Porlier, Gabriola and Active passes, Seymour Narrows, Deception Pass and others like them. Use the predictions for
+          <a href="vi.html#vi-currents">the Canadian passes</a> or <a href="https://tidesandcurrents.noaa.gov/noaacurrents/predictions?id=PUG1701" target="_blank" rel="noopener">Deception Pass (NOAA)</a>.</p></div>
+      <div class="sm-sea"><h3>The sea at the boat</h3><div id="sm-view" class="home-sea-view"><img id="sm-still" alt="" hidden><button type="button" id="sm-go" hidden>▶ Play the 3D sea</button><span id="sm-ex" hidden></span><p id="sm-why" hidden></p></div>
+        <div class="sm-tools"><button type="button" id="sm-last" hidden></button></div>
+        <div class="sm-tools"><output id="sm-hdg"></output><button type="button" id="sm-left" aria-label="Turn her 10 degrees left">↶ 10°</button><button type="button" id="sm-right" aria-label="Turn her 10 degrees right">↷ 10°</button><button type="button" id="sm-auto" hidden>Reset</button></div>
+        <div class="sm-tools" id="sm-tools" hidden><button type="button" id="sm-dials" aria-pressed="true" hidden>Instruments</button><button type="button" id="sm-stop">Stop the 3D sea</button></div><p class="sm-fig" id="sm-note"></p></div>
+    </div>
+    <p class="muted home-src"><span id="sm-runs"></span> Wind: NOAA RRFS, 3 km, so zooming in adds no detail to it. Current: NOAA SSCOFS, at the surface; zoomed in, about
+      300 m. Waves: UBC SalishSeaCast inside, a day or two ahead; NOAA offshore, coarser north of 50° N. The 3D sea, a Pacific Seacraft 37 in the
+      <a href="https://fp-sea.github.io/sea-state-explorer-live/northwest.html" target="_blank" rel="noopener">Sea State Explorer</a>, uses the same waves but its own wind and current, so those can differ. Land: NOAA ETOPO 2022. Computer pictures, not
+      observations. <a href="guide.html#home-page">How to read them</a></p>
+    <script type="application/json" id="sm-places">{"areas": [["Salish Sea", [-125.3, 47.0, -122.1, 50.1]], ["Vancouver Island", [-129.2, 48.2, -122.9, 51.1]], ["Washington coast", [-125.9, 46.5, -123.9, 48.6]], ["Strait of Juan de Fuca", [-124.9, 48.0, -122.7, 48.65]], ["Admiralty Inlet", [-122.95, 47.95, -122.5, 48.3]], ["San Juan Islands", [-123.35, 48.3, -122.5, 48.85]], ["Strait of Georgia", [-123.6, 48.75, -122.6, 49.4]], ["Puget Sound", [-122.95, 47.1, -122.15, 48.1]]], "buoys": [["46088", 48.334, -123.179], ["46087", 48.493, -124.726], ["46267", 48.173, -123.607], ["46041", 47.352, -124.739], ["46206", 48.84, -126.0], ["46132", 49.738, -127.931], ["46146", 49.34, -123.73], ["46131", 49.91, -124.99]], "names": [["Seattle", 47.61, -122.31, 9], ["Vancouver", 49.26, -123.12, 9], ["Victoria", 48.45, -123.36, 9], ["Vancouver Island", 49.55, -125.7, 9], ["Olympic Peninsula", 47.8, -123.6, 9], ["Pacific Ocean", 47.35, -126.6, 9, "w"], ["Tofino", 49.15, -125.9, 9], ["Port Hardy", 50.71, -127.48, 9], ["Cape Scott", 50.77, -128.35, 9], ["Brooks Peninsula", 50.14, -127.65, 9], ["Nootka Sound", 49.63, -126.55, 9], ["Campbell River", 50.02, -125.24, 9], ["Westport", 46.9, -124.08, 9], ["Cape Flattery", 48.36, -124.66, 9], ["Bellingham", 48.75, -122.47, 9], ["Port Angeles", 48.1, -123.45, 4], ["Nanaimo", 49.16, -123.95, 3.2], ["Strait of Juan de Fuca", 48.27, -124.02, 3.2, "w"], ["Strait of Georgia", 49.27, -123.72, 3.2, "w"], ["Queen Charlotte Strait", 50.8, -127.35, 3.2, "w"], ["Queen Charlotte Sound", 51.05, -128.6, 3.2, "w"], ["Comox", 49.67, -124.92, 3], ["Powell River", 49.84, -124.5, 3], ["Port Alberni", 49.24, -124.81, 3], ["La Push", 47.91, -124.61, 3], ["Tacoma", 47.25, -122.45, 3], ["Olympia", 47.04, -122.89, 3], ["Bamfield", 48.83, -125.14, 3], ["Triangle Island", 50.865, -129.08, 2.6], ["Cape Caution", 51.164, -127.785, 2.6], ["Estevan Point", 49.383, -126.544, 2.2], ["Aberdeen", 46.975, -123.815, 2.2], ["Squamish", 49.7, -123.155, 2.2], ["Destruction Island", 47.675, -124.485, 2], ["Mount Olympus", 47.8, -123.71, 2], ["Gold River", 49.78, -126.05, 1.8], ["Port McNeill", 50.59, -127.08, 1.6], ["Winter Harbour", 50.52, -128.03, 1.6], ["Kyuquot", 50.03, -127.37, 1.6], ["Ucluelet", 48.94, -125.55, 1.6], ["Port Townsend", 48.1, -122.8, 1.6], ["Anacortes", 48.49, -122.61, 1.6], ["Everett", 47.97, -122.19, 1.6], ["Sooke", 48.38, -123.73, 1.6], ["Cape Disappointment", 46.29, -124, 1.6], ["Puget Sound", 47.86, -122.44, 1.6, "w"], ["Johnstone Strait", 50.47, -126.1, 1.6, "w"], ["Willapa Bay", 46.6, -123.99, 1.6, "w"], ["Port Renfrew", 48.555, -124.42, 1.6], ["Point Grenville", 47.303, -124.28, 1.6], ["Texada Island", 49.66, -124.4, 1.6], ["Sayward", 50.38, -125.96, 1.6], ["Solander Island", 50.111, -127.94, 1.4], ["Qualicum Beach", 49.35, -124.44, 1.4], ["Nootka Island", 49.75, -126.75, 1.4], ["Sechelt", 49.472, -123.76, 1.3], ["Friday Harbor", 48.53, -123.04, 1.2], ["Sidney", 48.65, -123.41, 1.2], ["Hood Canal", 47.62, -122.93, 1.2, "w"], ["Howe Sound", 49.45, -123.31, 1.2, "w"], ["Barkley Sound", 48.83, -125.32, 1.2, "w"], ["Clayoquot Sound", 49.19, -126.07, 1.2, "w"], ["Quatsino Sound", 50.44, -127.97, 1.2, "w"], ["Desolation Sound", 50.1, -124.77, 1.2, "w"], ["Point Roberts", 48.98, -123.06, 1.2], ["Cape Alava", 48.164, -124.733, 1.2], ["Shelton", 47.215, -123.1, 1.2], ["Salt Spring Island", 48.82, -123.48, 1.2], ["Lasqueti Island", 49.49, -124.27, 1.2], ["Cortes Island", 50.1, -124.95, 1.2], ["Quadra Island", 50.2, -125.25, 1.2], ["Cape Sutil", 50.875, -128.05, 1.2], ["Zeballos", 49.98, -126.845, 1.2], ["Tahsis", 49.915, -126.66, 1.2], ["Hot Springs Cove", 49.363, -126.27, 1.2], ["Whidbey Island", 48.19, -122.6, 1], ["Dungeness Spit", 48.165, -123.13, 1], ["Carmanah Point", 48.612, -124.75, 1], ["Vashon Island", 47.42, -122.46, 1], ["Gibsons", 49.4, -123.51, 1], ["Pender Harbour", 49.63, -124.03, 1], ["Lund", 49.98, -124.76, 1], ["Alert Bay", 50.585, -126.93, 0.9], ["Kingston", 47.8, -122.51, 0.9], ["Orcas Island", 48.66, -122.92, 0.9], ["Neah Bay", 48.36, -124.61, 0.9], ["Bremerton", 47.56, -122.64, 0.9], ["Admiralty Inlet", 48.11, -122.665, 0.9, "w"], ["Haro Strait", 48.57, -123.19, 0.9, "w"], ["Boundary Bay", 49.03, -122.94, 0.9, "w"], ["Discovery Passage", 50.13, -125.35, 0.9, "w"], ["Smith Island", 48.318, -122.843, 0.9], ["Race Rocks", 48.298, -123.531, 0.9], ["Pillar Point", 48.214, -124.1, 0.9], ["Clallam Bay", 48.253, -124.26, 0.9], ["Ocean Shores", 46.97, -124.16, 0.9], ["Sequim", 48.08, -123.1, 0.9], ["Blaine", 48.99, -122.745, 0.9], ["Galiano Island", 48.94, -123.45, 0.9], ["Ladysmith", 48.993, -123.815, 0.9], ["Hornby Island", 49.53, -124.66, 0.9], ["Lopez Island", 48.48, -122.89, 0.8], ["Rosario Strait", 48.56, -122.745, 0.8, "w"], ["Cape Beale", 48.786, -125.215, 0.8], ["Edmonds", 47.81, -122.385, 0.8], ["Bainbridge Island", 47.65, -122.54, 0.8], ["San Juan Island", 48.54, -123.09, 0.8], ["Gabriola Island", 49.155, -123.79, 0.8], ["Telegraph Cove", 50.545, -126.83, 0.8], ["Grays Harbor", 46.95, -124.03, 0.7, "w"], ["Pachena Point", 48.722, -125.097, 0.7], ["Gig Harbor", 47.335, -122.58, 0.7], ["Oak Harbor", 48.29, -122.64, 0.7], ["Cowichan Bay", 48.74, -123.62, 0.7], ["Steveston", 49.125, -123.18, 0.7], ["Deception Pass", 48.4, -122.66, 0.6], ["Boundary Pass", 48.73, -123.07, 0.6, "w"], ["Bellingham Bay", 48.68, -122.57, 0.6, "w"], ["Point No Point", 47.912, -122.527, 0.6], ["Point Partridge", 48.228, -122.769, 0.6], ["Discovery Island", 48.424, -123.226, 0.6], ["Des Moines", 47.4, -122.325, 0.6], ["Lummi Island", 48.7, -122.67, 0.6], ["Saturna Island", 48.79, -123.14, 0.6], ["Pender Island", 48.77, -123.28, 0.6], ["Point Atkinson", 49.33, -123.265, 0.6], ["Point Wilson", 48.14, -122.76, 0.5], ["Active Pass", 48.872, -123.295, 0.5, "w"], ["Saratoga Passage", 48.12, -122.55, 0.5, "w"], ["Possession Sound", 47.96, -122.28, 0.5, "w"], ["Alki Point", 47.576, -122.42, 0.5], ["Foulweather Bluff", 47.94, -122.605, 0.5], ["Cattle Point", 48.45, -122.963, 0.5], ["Turn Point", 48.689, -123.237, 0.5], ["Patos Island", 48.785, -122.97, 0.5], ["Tatoosh Island", 48.391, -124.737, 0.5], ["Port Ludlow", 47.925, -122.685, 0.5], ["Langley", 48.04, -122.41, 0.5], ["La Conner", 48.39, -122.495, 0.5], ["Skagit Bay", 48.34, -122.5, 0.45, "w"], ["West Point", 47.662, -122.436, 0.45], ["Lime Kiln Point", 48.516, -123.152, 0.45], ["Coupeville", 48.22, -122.685, 0.45], ["Roche Harbor", 48.61, -123.155, 0.45], ["San Juan Channel", 48.555, -122.985, 0.4, "w"], ["Shilshole Bay", 47.685, -122.42, 0.4, "w"], ["Tacoma Narrows", 47.27, -122.555, 0.4, "w"], ["Ediz Hook", 48.14, -123.42, 0.4], ["East Point", 48.783, -123.046, 0.4], ["Cypress Island", 48.575, -122.705, 0.4], ["Entrance Island", 49.209, -123.81, 0.4], ["Elliott Bay", 47.603, -122.375, 0.35, "w"], ["Marrowstone Point", 48.102, -122.688, 0.35], ["Trial Islands", 48.395, -123.305, 0.35]], "places": [["Admiralty Inlet", 48.09, -122.655, "48.09,-122.655"], ["Point Wilson", 48.17, -122.75, "48.17,-122.75"], ["New Dungeness", 48.334, -123.179, "46088"], ["Race Rocks", 48.25, -123.53, "48.25,-123.53"], ["Mid-Strait, off Pillar Point", 48.32, -124.1, "48.32,-124.1"], ["Neah Bay", 48.493, -124.726, "46087"], ["Rosario Strait, south entrance", 48.41, -122.78, "48.41,-122.78"], ["Haro Strait", 48.55, -123.2, "48.55,-123.2"], ["Strait of Georgia, south", 48.95, -123.2, "48.95,-123.2"], ["Strait of Georgia, north", 49.65, -124.55, "49.65,-124.55"], ["Washington coast", 47.352, -124.739, "46041"], ["West of Vancouver Island", 48.84, -126.0, "46206"], ["Off Brooks Peninsula", 49.738, -127.931, "46132"], ["Shilshole Bay (no 3D sea)", 47.69, -122.43, "47.69,-122.43"], ["Mid-Sound off Seattle (no 3D sea)", 47.6, -122.42, "47.6,-122.42"]]}</script>
+  </div>
+  <p id="sm-plain">Maps need a recent browser with scripts on. The <a href="briefing.html#models">model maps</a> and <a href="briefing.html#currentmap">current maps</a> are in the
+    full briefing, and the <a href="https://fp-sea.github.io/sea-state-explorer-live/northwest.html">3D sea</a> has its own page.</p>
+  <script src="assets/sea_map.js?v=6662f86ecf"></script>
+</section>
+
+<section id="home-forecast">
+  <h2>The forecast</h2>
+  <p class="home-syn">Weak high pressure building over the waters today before a vigorous front arrives tonight into Sunday. An active pattern will remain well into early next week and possibly beyond as a series of strong frontal systems consecutively cross the waters.</p>
+  <p class="muted home-src">NWS Seattle marine synopsis, issued Sat 02 Jan 01:59 PST,
+    <span class="u-age" data-since="2027-01-02T09:59:00+00:00" data-suffix="ago">6 h 01 m ago</span>
+    <span class="pstate" data-state="current" data-since="2027-01-02T09:59:00+00:00" data-cadence="6" data-until="2027-01-02T21:30:00+00:00">current</span>    <a href="briefing.html#regional">The full NWS discussion</a></p>
+  <h3>Wind by area</h3>
+  <div class="tablewrap"><table class="grid home-wt" id="home-wt">
+    <thead><tr><th class="rowhead">Zone</th><th data-start="2027-01-02T06:00:00-08:00">TODAY<span class="cell-sub">Sat 02 Jan</span></th><th data-start="2027-01-02T18:00:00-08:00">TONIGHT<span class="cell-sub">Sat 02 Jan</span></th><th data-start="2027-01-03T06:00:00-08:00">SUN<span class="cell-sub">Sun 03 Jan</span></th><th data-start="2027-01-03T18:00:00-08:00">SUN NIGHT<span class="cell-sub">Sun 03 Jan</span></th><th data-start="2027-01-04T06:00:00-08:00">MON<span class="cell-sub">Mon 04 Jan</span></th><th data-start="2027-01-04T18:00:00-08:00">MON NIGHT<span class="cell-sub">Mon 04 Jan</span></th><th data-start="2027-01-05T06:00:00-08:00" hidden>TUE<span class="cell-sub">Tue 05 Jan</span></th><th data-start="2027-01-05T18:00:00-08:00" hidden>TUE NIGHT<span class="cell-sub">Tue 05 Jan</span></th><th data-start="2027-01-06T06:00:00-08:00" hidden>WED<span class="cell-sub">Wed 06 Jan</span></th><th data-start="2027-01-06T18:00:00-08:00" hidden>WED NIGHT<span class="cell-sub">Wed 06 Jan</span></th></tr></thead>
+    <tbody>    <tr><td class="rowhead" title="PZZ135 Puget Sound and Hood Canal"><b>Puget Sound</b></td><td>S 5-10 kt</td><td>SE 5-15 kt</td><td>S 15-20 kt</td><td>S 5-10 kt</td><td>SE 5-15 kt</td><td>S→SE 5-20 kt</td><td hidden>NE→SE 5-15 kt</td><td class="cell-lv cell-lv-sca" hidden>S 15-25 kt</td><td hidden>S 10-15 kt</td><td hidden>SE 5-10 kt</td></tr>    <tr><td class="rowhead" title="PZZ134 Admiralty Inlet"><b>Admiralty Inlet</b></td><td>SW→SE 5-20 kt</td><td class="cell-lv cell-lv-sca">SE 15-25 kt</td><td class="cell-lv cell-lv-sca">SE→S 20-30 kt</td><td>S→SE 10-20 kt</td><td class="cell-lv cell-lv-gale">SE 15-25 kt g35</td><td class="cell-lv cell-lv-sca">SE 15-25 kt</td><td class="cell-lv cell-lv-sca" hidden>SE 15-25 kt</td><td class="cell-lv cell-lv-sca" hidden>SE→S 20-30 kt</td><td hidden>S 15-20 kt</td><td hidden>SE 10-15 kt</td></tr>    <tr><td class="rowhead" title="PZZ133 Northern Inland Waters including the San Juan Islands"><b>San Juans and north</b></td><td>SE 5-15 kt</td><td class="cell-lv cell-lv-sca">E 15-25 kt</td><td class="cell-lv cell-lv-sca">SE 20-25 kt</td><td>SE 10-15 kt</td><td class="cell-lv cell-lv-gale">E→SE 15-25 kt g35</td><td>SE 15-20 kt</td><td hidden>E 10-20 kt</td><td class="cell-lv cell-lv-sca" hidden>SE→S 15-25 kt</td><td hidden>SE 10-20 kt</td><td hidden>E 10-15 kt</td></tr>    <tr><td class="rowhead" title="PZZ132 Strait of Juan de Fuca - East Entrance"><b>Strait, east</b></td><td>W→SE 5-20 kt</td><td class="cell-lv cell-lv-gale">SE 20-35 kt</td><td class="cell-lv cell-lv-sca">SE 20-30 kt</td><td class="cell-lv cell-lv-sca">SE 10-25 kt</td><td class="cell-lv cell-lv-gale">SE 25-40 kt</td><td class="cell-lv cell-lv-sca">SE 20-30 kt</td><td class="cell-lv cell-lv-gale" hidden>SE 20-35 kt</td><td class="cell-lv cell-lv-sca" hidden>SE→S 20-30 kt</td><td hidden>S→SE 10-20 kt</td><td hidden>SE 10-20 kt</td></tr>    <tr><td class="rowhead" title="PZZ131 Strait of Juan de Fuca - Central"><b>Strait, central</b></td><td>E 5-15 kt</td><td class="cell-lv cell-lv-gale">E 25-35 kt g40</td><td class="cell-lv cell-lv-sca">SE→SW 10-25 kt</td><td>SW→SE 5-15 kt</td><td class="cell-lv cell-lv-gale">E 25-30 kt g45</td><td>SE→E 10-20 kt</td><td class="cell-lv cell-lv-sca" hidden>E 20-25 kt</td><td hidden>SE→SW 10-20 kt</td><td hidden>SW 5-10 kt</td><td hidden>E 10-20 kt</td></tr>    <tr><td class="rowhead" title="PZZ130 Strait of Juan de Fuca - West Entrance"><b>Strait, west</b></td><td>SE 5-20 kt</td><td class="cell-lv cell-lv-gale">E 25-35 kt</td><td class="cell-lv cell-lv-sca">SE→SW 10-25 kt</td><td>S→SE 5-20 kt</td><td class="cell-lv cell-lv-sca">E 25-30 kt</td><td>SE 15-20 kt</td><td class="cell-lv cell-lv-sca" hidden>E 20-25 kt</td><td hidden>SE 15-20 kt</td><td hidden>S→SE 10-20 kt</td><td class="cell-lv cell-lv-sca" hidden>E 15-25 kt</td></tr>    </tbody></table></div>
+  <p class="muted home-src">From the NWS zone forecasts. Shaded by the highest wind or gust in the period:
+<span class="ck cell-lv-sca">small craft 21+ kt</span> <span class="ck cell-lv-gale">gale force 34+ kt</span> <span class="ck cell-lv-storm">storm force 48+ kt</span>     <a href="briefing.html#zonetable">Seas, weather and more days</a></p>
+  <script>
+  /* six periods from the one the reader is in: the page is read hours after it is built */
+  (function(){
+    var t=document.getElementById('home-wt'),h=[].slice.call(t.rows[0].cells,1),now=Date.now(),cur=0;
+    h.forEach(function(c,i){var s=Date.parse(c.getAttribute('data-start'));if(s<=now)cur=i;});
+    [].forEach.call(t.rows,function(r){[].slice.call(r.cells,1).forEach(function(c,i){c.hidden=i<cur||i>=cur+6;});});
+  })();
+  </script>
+</section>
+
+<section id="home-wind">
+  <h2>At the stations</h2>
+  <p class="muted">The last hour measured before this build. “Usual” is Q25 to Q75 of the hours at this time of year since 2016.</p>
+  <div class="home-wind">    <a href="wind_history.html?station=WPOW1" class="hw">
+      <span class="hw-n">West Point</span>
+      <span class="hw-v">7<small> kt SSE</small></span>
+      <span class="hw-s">Sat 07:00 PST · gusts 10</span>
+<span class="hw-s">Within the usual 4 to 15</span></a>    <a href="wind_history.html?station=SISW1" class="hw">
+      <span class="hw-n">Smith Island</span>
+      <span class="hw-v">5<small> kt SE</small></span>
+      <span class="hw-s">Sat 07:00 PST · gusts 6</span>
+<span class="hw-s">Below the usual 7 to 19</span></a>    <a href="wind_history.html?station=46088" class="hw">
+      <span class="hw-n">New Dungeness</span>
+      <span class="hw-v">4<small> kt N</small></span>
+      <span class="hw-s">Sat 07:00 PST · gusts 6</span>
+<span class="hw-s">Below the usual 6 to 15</span></a>    <a href="wind_history.html?station=CWQK" class="hw">
+      <span class="hw-n">Race Rocks</span>
+      <span class="hw-v">7<small> kt N</small></span>
+      <span class="hw-s">Sat 07:00 PST · gusts 8</span>
+<span class="hw-s">Below the usual 8 to 19</span></a>    <a href="wind_history.html?station=PTWW1" class="hw">
+      <span class="hw-n">Port Townsend</span>
+      <span class="hw-v">9<small> kt SSE</small></span>
+      <span class="hw-s">Sat 07:00 PST · gusts 10</span>
+<span class="hw-s">Within the usual 3 to 10</span></a>    <a href="wind_history.html?station=DESW1" class="hw">
+      <span class="hw-n">Destruction Island</span>
+      <span class="hw-v">6<small> kt</small></span>
+      <span class="hw-s">Sat 07:00 PST · gusts 7</span>
+<span class="hw-s">Below the usual 8 to 24</span></a></div>
+<p class="muted">Forecasts over the last 23 days: a day ahead, the typical miss across the stations is 4.5 kt for the RRFS, 4.7 kt for the REFS average and 5.2 kt for the HRRR. <a href="verify.html">Verification</a></p></section>
+
+<section id="home-sky">
+  <h2>Sun and moon <span class="tz">PST</span></h2>
+  <p class="sk-at"><label>Times for <select id="sk-place"><option>Seattle</option><option>Tacoma</option><option>Port Townsend</option><option>Friday Harbor</option><option>Bellingham</option><option>Victoria</option><option>Port Angeles</option><option>Neah Bay</option><option>Westport</option><option>Tofino</option><option>Campbell River</option><option>Port Hardy</option></select></label></p>
+  <div class="sk-strip" aria-hidden="true"><div class="sk-day" data-day="2027-01-02">
+    <div class="sk-rs"><span style="left:33.17%">07:57</span><span style="left:68.72%">16:29</span></div>
+    <div class="sk-bar"><i class="sk-n" style="left:0%;width:27.98%"></i><i class="sk-na" style="left:27.98%;width:2.71%"></i><i class="sk-ci" style="left:30.69%;width:2.48%"></i><i class="sk-d" style="left:33.17%;width:35.55%"></i><i class="sk-ci" style="left:68.72%;width:2.48%"></i><i class="sk-na" style="left:71.2%;width:2.72%"></i><i class="sk-n" style="left:73.92%;width:26.08%"></i><b class="sk-lan" style="left:50.88%"></b></div>
+    <div class="sk-moon"><i style="left:14.98%;width:36.99%"></i></div><b class="sk-now" hidden></b>
+    <div class="sk-hours"><b>Sat 2</b><span class="sk-h6">06</span><span>12</span><span>18</span></div></div><div class="sk-day" data-day="2027-01-03">
+    <div class="sk-rs"><span style="left:33.17%">07:57</span><span style="left:68.78999999999999%">16:30</span></div>
+    <div class="sk-bar"><i class="sk-n" style="left:0%;width:27.98%"></i><i class="sk-na" style="left:27.98%;width:2.71%"></i><i class="sk-ci" style="left:30.69%;width:2.48%"></i><i class="sk-d" style="left:33.17%;width:35.62%"></i><i class="sk-ci" style="left:68.79%;width:2.48%"></i><i class="sk-na" style="left:71.27%;width:2.71%"></i><i class="sk-n" style="left:73.98%;width:26.02%"></i><b class="sk-lan" style="left:50.91%"></b></div>
+    <div class="sk-moon"><i style="left:19.79%;width:34.24%"></i></div><b class="sk-now" hidden></b>
+    <div class="sk-hours"><b>Sun 3</b><span class="sk-h6">06</span><span>12</span><span>18</span></div></div><div class="sk-day" data-day="2027-01-04" hidden>
+    <div class="sk-rs"><span style="left:33.16%">07:57</span><span style="left:68.87%">16:31</span></div>
+    <div class="sk-bar"><i class="sk-n" style="left:0%;width:27.98%"></i><i class="sk-na" style="left:27.98%;width:2.71%"></i><i class="sk-ci" style="left:30.69%;width:2.47%"></i><i class="sk-d" style="left:33.16%;width:35.71%"></i><i class="sk-ci" style="left:68.87%;width:2.47%"></i><i class="sk-na" style="left:71.34%;width:2.71%"></i><i class="sk-n" style="left:74.05%;width:25.95%"></i><b class="sk-lan" style="left:50.94%"></b></div>
+    <div class="sk-moon"><i style="left:24.32%;width:32.32%"></i></div><b class="sk-now" hidden></b>
+    <div class="sk-hours"><b>Mon 4</b><span class="sk-h6">06</span><span>12</span><span>18</span></div></div><div class="sk-day" data-day="2027-01-05" hidden>
+    <div class="sk-rs"><span style="left:33.15%">07:57</span><span style="left:68.94%">16:32</span></div>
+    <div class="sk-bar"><i class="sk-n" style="left:0%;width:27.97%"></i><i class="sk-na" style="left:27.97%;width:2.71%"></i><i class="sk-ci" style="left:30.68%;width:2.47%"></i><i class="sk-d" style="left:33.15%;width:35.79%"></i><i class="sk-ci" style="left:68.94%;width:2.47%"></i><i class="sk-na" style="left:71.41%;width:2.7%"></i><i class="sk-n" style="left:74.11%;width:25.89%"></i><b class="sk-lan" style="left:50.97%"></b></div>
+    <div class="sk-moon"><i style="left:28.36%;width:31.56%"></i></div><b class="sk-now" hidden></b>
+    <div class="sk-hours"><b>Tue 5</b><span class="sk-h6">06</span><span>12</span><span>18</span></div></div></div>
+  <p class="sk-night"><b id="sk-nightof">Night of Sat 2 Jan:</b> <span id="sk-night">dark from 17:44 to 06:42 (nautical dusk to dawn); the moon is up from 04:45, 17% lit.</span></p>
+  <p class="muted home-src" aria-hidden="true">Two days, midnight to midnight, with sunrise and sunset above: day, twilight and night, and a tick at LAN. The thin line below is when the moon is up. <span id="sk-nowkey" hidden>The red line is now.</span></p>
+  <div class="sk-cols">
+    <table class="sk-t"><thead><tr><th><span class="vh">Event</span></th><th scope="col" data-day="2027-01-02">Sat 2 Jan</th><th scope="col" data-day="2027-01-03">Sun 3 Jan</th><th scope="col" data-day="2027-01-04">Mon 4 Jan</th><th scope="col" data-day="2027-01-05" hidden>Tue 5 Jan</th></tr></thead>
+      <tbody><tr data-r><th scope="row"><i class="sk-sw sk-na"></i>Nautical twilight begins</th><td data-day="2027-01-02">06:42</td><td data-day="2027-01-03">06:42</td><td data-day="2027-01-04">06:42</td><td data-day="2027-01-05" hidden>06:42</td></tr><tr data-r><th scope="row"><i class="sk-sw sk-ci"></i>Civil twilight begins</th><td data-day="2027-01-02">07:21</td><td data-day="2027-01-03">07:21</td><td data-day="2027-01-04">07:21</td><td data-day="2027-01-05" hidden>07:21</td></tr><tr data-r class="sk-key"><th scope="row"><i class="sk-sw sk-d"></i>Sunrise</th><td data-day="2027-01-02">07:57</td><td data-day="2027-01-03">07:57</td><td data-day="2027-01-04">07:57</td><td data-day="2027-01-05" hidden>07:57</td></tr><tr data-r><th scope="row">Local apparent noon (LAN)</th><td data-day="2027-01-02">12:12<small>19.4° high</small></td><td data-day="2027-01-03">12:13<small>19.5° high</small></td><td data-day="2027-01-04">12:13<small>19.6° high</small></td><td data-day="2027-01-05" hidden>12:13<small>19.7° high</small></td></tr><tr data-r class="sk-key"><th scope="row"><i class="sk-sw sk-d"></i>Sunset</th><td data-day="2027-01-02">16:29</td><td data-day="2027-01-03">16:30</td><td data-day="2027-01-04">16:31</td><td data-day="2027-01-05" hidden>16:32</td></tr><tr data-r><th scope="row"><i class="sk-sw sk-ci"></i>Civil twilight ends</th><td data-day="2027-01-02">17:05</td><td data-day="2027-01-03">17:06</td><td data-day="2027-01-04">17:07</td><td data-day="2027-01-05" hidden>17:08</td></tr><tr data-r><th scope="row"><i class="sk-sw sk-na"></i>Nautical twilight ends</th><td data-day="2027-01-02">17:44</td><td data-day="2027-01-03">17:45</td><td data-day="2027-01-04">17:46</td><td data-day="2027-01-05" hidden>17:47</td></tr><tr data-r><th scope="row">Daylight</th><td data-day="2027-01-02">8 h 31 m</td><td data-day="2027-01-03">8 h 32 m</td><td data-day="2027-01-04">8 h 34 m</td><td data-day="2027-01-05" hidden>8 h 35 m</td></tr></tbody>
+      <tbody><tr data-r><th scope="row"><i class="sk-sw sk-m"></i>Moonrise</th><td data-day="2027-01-02">03:35</td><td data-day="2027-01-03">04:45</td><td data-day="2027-01-04">05:50</td><td data-day="2027-01-05" hidden>06:48</td></tr>
+        <tr data-r><th scope="row"><i class="sk-sw sk-m"></i>Moonset</th><td data-day="2027-01-02">12:28</td><td data-day="2027-01-03">12:57</td><td data-day="2027-01-04">13:35</td><td data-day="2027-01-05" hidden>14:22</td></tr>
+        <tr><th scope="row">Moon lit, at noon</th><td data-day="2027-01-02"><svg class="moon-disc" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" class="moon-dark"/><path d="M0 -10 A10 10 0 0 0 0 10 A5.73 10 0 0 1 0 -10Z" class="moon-lit"/></svg>21%</td><td data-day="2027-01-03"><svg class="moon-disc" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" class="moon-dark"/><path d="M0 -10 A10 10 0 0 0 0 10 A7.19 10 0 0 1 0 -10Z" class="moon-lit"/></svg>14%</td><td data-day="2027-01-04"><svg class="moon-disc" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" class="moon-dark"/><path d="M0 -10 A10 10 0 0 0 0 10 A8.38 10 0 0 1 0 -10Z" class="moon-lit"/></svg>8%</td><td data-day="2027-01-05" hidden><svg class="moon-disc" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" class="moon-dark"/><path d="M0 -10 A10 10 0 0 0 0 10 A9.25 10 0 0 1 0 -10Z" class="moon-lit"/></svg>4%</td></tr></tbody></table>
+    <div class="sk-ph"><p class="sk-big"><svg class="moon-disc" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" class="moon-dark"/><path d="M0 -10 A10 10 0 0 0 0 10 A5.46 10 0 0 1 0 -10Z" class="moon-lit"/></svg><span><b>Waning crescent</b><br>23% lit<br>Neap tides: smaller ranges, weaker currents</span></p>
+      <ul><li><svg class="moon-disc" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" class="moon-dark"/><path d="M0 -10 A10 10 0 0 1 0 10 A9.99 10 0 0 0 0 -10Z" class="moon-lit"/></svg><span><b>New moon</b><br>Thu 7 Jan, 12:24</span></li><li><svg class="moon-disc" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" class="moon-dark"/><path d="M0 -10 A10 10 0 0 1 0 10 A0.00 10 0 0 1 0 -10Z" class="moon-lit"/></svg><span><b>First quarter</b><br>Fri 15 Jan, 12:29</span></li><li><svg class="moon-disc" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" class="moon-dark"/><path d="M0 -10 A10 10 0 0 0 0 10 A10.00 10 0 0 0 0 -10Z" class="moon-lit"/></svg><span><b>Full moon</b><br>Fri 22 Jan, 04:11</span></li><li><svg class="moon-disc" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="10" class="moon-dark"/><path d="M0 -10 A10 10 0 0 0 0 10 A0.00 10 0 0 1 0 -10Z" class="moon-lit"/></svg><span><b>Last quarter</b><br>Fri 29 Jan, 02:57</span></li></ul></div>
+  </div>
+  <p class="muted home-src">Computed here, to within a minute or so for the sun and a few minutes for the moon, for a clear sea horizon. In Seattle time everywhere, also in British Columbia. <a href="guide.html#reading-obs">What the terms mean</a>.</p>
+  <script type="application/json" id="sk-data">{"Bellingham": [{"alt": 18.3, "b": [[0, 28.2], [28.2, 2.78], [30.98, 2.56], [33.54, 34.9], [68.44, 2.55], [70.99, 2.78], [73.77, 26.23]], "m": [[15.34, 36.34]], "n": "dark from 17:42 to 06:46 (nautical dusk to dawn); the moon is up from 04:51, 17% lit.", "noon": 50.92, "t": ["06:46", "07:26", "08:03", "12:13", "16:25", "17:02", "17:42", "8 h 22 m", "03:40", "12:24"]}, {"alt": 18.4, "b": [[0, 28.2], [28.2, 2.78], [30.98, 2.56], [33.54, 34.97], [68.51, 2.55], [71.06, 2.78], [73.84, 26.16]], "m": [[20.23, 33.43]], "n": "dark from 17:43 to 06:46 (nautical dusk to dawn); the moon is up from 05:57, 11% lit.", "noon": 50.95, "t": ["06:46", "07:26", "08:02", "12:13", "16:26", "17:03", "17:43", "8 h 23 m", "04:51", "12:52"]}, {"alt": 18.5, "b": [[0, 28.2], [28.2, 2.78], [30.98, 2.55], [33.53, 35.05], [68.58, 2.55], [71.13, 2.78], [73.91, 26.09]], "m": [[24.82, 31.4]], "n": "dark from 17:44 to 06:45 (nautical dusk to dawn); the moon is down all night.", "noon": 50.98, "t": ["06:46", "07:26", "08:02", "12:14", "16:27", "17:04", "17:44", "8 h 24 m", "05:57", "13:29"]}, {"alt": 18.6, "b": [[0, 28.19], [28.19, 2.78], [30.97, 2.54], [33.51, 35.15], [68.66, 2.54], [71.2, 2.77], [73.97, 26.03]], "m": [[28.88, 30.6]], "n": "", "noon": 51.01, "t": ["06:45", "07:25", "08:02", "12:14", "16:28", "17:05", "17:45", "8 h 26 m", "06:55", "14:16"]}], "Campbell River": [{"alt": 17.0, "b": [[0, 29.18], [29.18, 2.87], [32.05, 2.65], [34.7, 34.12], [68.82, 2.64], [71.46, 2.87], [74.33, 25.67]], "m": [[16.52, 35.55]], "n": "dark from 17:50 to 07:00 (nautical dusk to dawn); the moon is up from 05:09, 17% lit.", "noon": 51.69, "t": ["07:00", "07:41", "08:19", "12:24", "16:30", "17:09", "17:50", "8 h 11 m", "03:57", "12:29"]}, {"alt": 17.1, "b": [[0, 29.18], [29.18, 2.87], [32.05, 2.64], [34.69, 34.2], [68.89, 2.64], [71.53, 2.87], [74.4, 25.6]], "m": [[21.5, 32.47]], "n": "dark from 17:51 to 07:00 (nautical dusk to dawn); the moon is up from 06:16, 11% lit.", "noon": 51.72, "t": ["07:00", "07:41", "08:19", "12:24", "16:32", "17:10", "17:51", "8 h 12 m", "05:09", "12:57"]}, {"alt": 17.2, "b": [[0, 29.18], [29.18, 2.86], [32.04, 2.64], [34.68, 34.29], [68.97, 2.64], [71.61, 2.86], [74.47, 25.53]], "m": [[26.16, 30.3]], "n": "dark from 17:52 to 07:00 (nautical dusk to dawn); the moon is down all night.", "noon": 51.75, "t": ["07:00", "07:41", "08:19", "12:25", "16:33", "17:11", "17:52", "8 h 13 m", "06:16", "13:33"]}, {"alt": 17.3, "b": [[0, 29.17], [29.17, 2.86], [32.03, 2.63], [34.66, 34.39], [69.05, 2.63], [71.68, 2.86], [74.54, 25.46]], "m": [[30.26, 29.45]], "n": "", "noon": 51.78, "t": ["07:00", "07:41", "08:19", "12:25", "16:34", "17:12", "17:53", "8 h 15 m", "07:15", "14:19"]}], "Friday Harbor": [{"alt": 18.5, "b": [[0, 28.31], [28.31, 2.78], [31.09, 2.54], [33.63, 35.02], [68.65, 2.54], [71.19, 2.77], [73.96, 26.04]], "m": [[15.43, 36.47]], "n": "dark from 17:44 to 06:47 (nautical dusk to dawn); the moon is up from 04:52, 17% lit.", "noon": 51.07, "t": ["06:47", "07:27", "08:04", "12:15", "16:28", "17:05", "17:44", "8 h 24 m", "03:42", "12:27"]}, {"alt": 18.6, "b": [[0, 28.31], [28.31, 2.77], [31.08, 2.54], [33.62, 35.1], [68.72, 2.54], [71.26, 2.76], [74.02, 25.98]], "m": [[20.31, 33.58]], "n": "dark from 17:45 to 06:47 (nautical dusk to dawn); the moon is up from 05:58, 11% lit.", "noon": 51.1, "t": ["06:47", "07:27", "08:04", "12:15", "16:29", "17:06", "17:45", "8 h 25 m", "04:52", "12:56"]}, {"alt": 18.7, "b": [[0, 28.31], [28.31, 2.77], [31.08, 2.53], [33.61, 35.18], [68.79, 2.54], [71.33, 2.76], [74.09, 25.91]], "m": [[24.88, 31.58]], "n": "dark from 17:46 to 06:47 (nautical dusk to dawn); the moon is down all night.", "noon": 51.13, "t": ["06:47", "07:27", "08:04", "12:16", "16:30", "17:07", "17:46", "8 h 26 m", "05:58", "13:33"]}, {"alt": 18.8, "b": [[0, 28.31], [28.31, 2.76], [31.07, 2.53], [33.6, 35.27], [68.87, 2.53], [71.4, 2.76], [74.16, 25.84]], "m": [[28.95, 30.78]], "n": "", "noon": 51.16, "t": ["06:47", "07:27", "08:03", "12:16", "16:31", "17:08", "17:47", "8 h 27 m", "06:56", "14:20"]}], "Neah Bay": [{"alt": 18.7, "b": [[0, 28.73], [28.73, 2.76], [31.49, 2.54], [34.03, 35.11], [69.14, 2.53], [71.67, 2.76], [74.43, 25.57]], "m": [[15.85, 36.55]], "n": "dark from 17:51 to 06:53 (nautical dusk to dawn); the moon is up from 04:58, 17% lit.", "noon": 51.52, "t": ["06:53", "07:33", "08:09", "12:21", "16:35", "17:12", "17:51", "8 h 25 m", "03:48", "12:34"]}, {"alt": 18.8, "b": [[0, 28.73], [28.73, 2.76], [31.49, 2.53], [34.02, 35.19], [69.21, 2.53], [71.74, 2.75], [74.49, 25.51]], "m": [[20.72, 33.69]], "n": "dark from 17:52 to 06:53 (nautical dusk to dawn); the moon is up from 06:04, 11% lit.", "noon": 51.55, "t": ["06:53", "07:33", "08:09", "12:22", "16:36", "17:13", "17:52", "8 h 26 m", "04:58", "13:03"]}, {"alt": 18.9, "b": [[0, 28.73], [28.73, 2.76], [31.49, 2.52], [34.01, 35.28], [69.29, 2.52], [71.81, 2.75], [74.56, 25.44]], "m": [[25.28, 31.71]], "n": "dark from 17:53 to 06:53 (nautical dusk to dawn); the moon is down all night.", "noon": 51.58, "t": ["06:53", "07:33", "08:09", "12:22", "16:37", "17:14", "17:53", "8 h 27 m", "06:04", "13:40"]}, {"alt": 19.0, "b": [[0, 28.73], [28.73, 2.75], [31.48, 2.52], [34.0, 35.36], [69.36, 2.52], [71.88, 2.75], [74.63, 25.37]], "m": [[29.34, 30.92]], "n": "", "noon": 51.61, "t": ["06:53", "07:33", "08:09", "12:23", "16:38", "17:15", "17:54", "8 h 29 m", "07:02", "14:27"]}], "Port Angeles": [{"alt": 18.9, "b": [[0, 28.37], [28.37, 2.74], [31.11, 2.52], [33.63, 35.25], [68.88, 2.52], [71.4, 2.74], [74.14, 25.86]], "m": [[15.44, 36.7]], "n": "dark from 17:47 to 06:48 (nautical dusk to dawn); the moon is up from 04:52, 17% lit.", "noon": 51.19, "t": ["06:48", "07:28", "08:04", "12:17", "16:31", "17:08", "17:47", "8 h 27 m", "03:42", "12:30"]}, {"alt": 19.0, "b": [[0, 28.37], [28.37, 2.74], [31.11, 2.51], [33.62, 35.33], [68.95, 2.52], [71.47, 2.74], [74.21, 25.79]], "m": [[20.29, 33.87]], "n": "dark from 17:48 to 06:48 (nautical dusk to dawn); the moon is up from 05:57, 11% lit.", "noon": 51.22, "t": ["06:48", "07:27", "08:04", "12:17", "16:32", "17:09", "17:48", "8 h 28 m", "04:52", "12:59"]}, {"alt": 19.1, "b": [[0, 28.37], [28.37, 2.74], [31.11, 2.5], [33.61, 35.42], [69.03, 2.5], [71.53, 2.74], [74.27, 25.73]], "m": [[24.84, 31.91]], "n": "dark from 17:49 to 06:48 (nautical dusk to dawn); the moon is down all night.", "noon": 51.25, "t": ["06:48", "07:27", "08:04", "12:17", "16:34", "17:10", "17:49", "8 h 29 m", "05:57", "13:37"]}, {"alt": 19.2, "b": [[0, 28.36], [28.36, 2.74], [31.1, 2.5], [33.6, 35.51], [69.11, 2.5], [71.61, 2.73], [74.34, 25.66]], "m": [[28.9, 31.13]], "n": "", "noon": 51.28, "t": ["06:48", "07:27", "08:03", "12:18", "16:35", "17:11", "17:50", "8 h 31 m", "06:56", "14:24"]}], "Port Hardy": [{"alt": 16.3, "b": [[0, 29.92], [29.92, 2.92], [32.84, 2.71], [35.55, 33.67], [69.22, 2.7], [71.92, 2.91], [74.83, 25.17]], "m": [[17.38, 35.1]], "n": "dark from 17:57 to 07:10 (nautical dusk to dawn); the moon is up from 05:22, 17% lit.", "noon": 52.31, "t": ["07:10", "07:52", "08:31", "12:33", "16:36", "17:15", "17:57", "8 h 04 m", "04:10", "12:35"]}, {"alt": 16.4, "b": [[0, 29.92], [29.92, 2.92], [32.84, 2.7], [35.54, 33.75], [69.29, 2.7], [71.99, 2.91], [74.9, 25.1]], "m": [[22.42, 31.9]], "n": "dark from 17:58 to 07:10 (nautical dusk to dawn); the moon is up from 06:30, 11% lit.", "noon": 52.34, "t": ["07:10", "07:52", "08:31", "12:33", "16:37", "17:16", "17:58", "8 h 06 m", "05:22", "13:02"]}, {"alt": 16.5, "b": [[0, 29.92], [29.92, 2.91], [32.83, 2.69], [35.52, 33.85], [69.37, 2.69], [72.06, 2.91], [74.97, 25.03]], "m": [[27.13, 29.65]], "n": "dark from 17:59 to 07:10 (nautical dusk to dawn); the moon is down all night.", "noon": 52.37, "t": ["07:10", "07:52", "08:31", "12:34", "16:38", "17:17", "17:59", "8 h 07 m", "06:30", "13:37"]}, {"alt": 16.6, "b": [[0, 29.91], [29.91, 2.9], [32.81, 2.69], [35.5, 33.95], [69.45, 2.69], [72.14, 2.9], [75.04, 24.96]], "m": [[31.24, 28.77]], "n": "", "noon": 52.4, "t": ["07:10", "07:52", "08:31", "12:34", "16:40", "17:18", "18:00", "8 h 08 m", "07:29", "14:24"]}], "Port Townsend": [{"alt": 18.9, "b": [[0, 28.18], [28.18, 2.74], [30.92, 2.52], [33.44, 35.26], [68.7, 2.51], [71.21, 2.74], [73.95, 26.05]], "m": [[15.24, 36.71]], "n": "dark from 17:44 to 06:45 (nautical dusk to dawn); the moon is up from 04:49, 17% lit.", "noon": 51.0, "t": ["06:45", "07:25", "08:01", "12:14", "16:29", "17:05", "17:44", "8 h 27 m", "03:39", "12:28"]}, {"alt": 19.0, "b": [[0, 28.18], [28.18, 2.74], [30.92, 2.51], [33.43, 35.34], [68.77, 2.51], [71.28, 2.74], [74.02, 25.98]], "m": [[20.09, 33.88]], "n": "dark from 17:45 to 06:45 (nautical dusk to dawn); the moon is up from 05:54, 11% lit.", "noon": 51.03, "t": ["06:45", "07:25", "08:01", "12:14", "16:30", "17:06", "17:45", "8 h 28 m", "04:49", "12:57"]}, {"alt": 19.1, "b": [[0, 28.18], [28.18, 2.73], [30.91, 2.51], [33.42, 35.42], [68.84, 2.51], [71.35, 2.73], [74.08, 25.92]], "m": [[24.65, 31.91]], "n": "dark from 17:46 to 06:45 (nautical dusk to dawn); the moon is down all night.", "noon": 51.06, "t": ["06:45", "07:25", "08:01", "12:15", "16:31", "17:07", "17:46", "8 h 30 m", "05:54", "13:34"]}, {"alt": 19.2, "b": [[0, 28.17], [28.17, 2.74], [30.91, 2.5], [33.41, 35.51], [68.92, 2.5], [71.42, 2.73], [74.15, 25.85]], "m": [[28.7, 31.14]], "n": "", "noon": 51.09, "t": ["06:45", "07:25", "08:01", "12:15", "16:32", "17:08", "17:47", "8 h 31 m", "06:53", "14:21"]}], "Seattle": [{"alt": 19.4, "b": [[0, 27.98], [27.98, 2.71], [30.69, 2.48], [33.17, 35.55], [68.72, 2.48], [71.2, 2.72], [73.92, 26.08]], "m": [[14.98, 36.99]], "n": "dark from 17:44 to 06:42 (nautical dusk to dawn); the moon is up from 04:45, 17% lit.", "noon": 50.88, "t": ["06:42", "07:21", "07:57", "12:12", "16:29", "17:05", "17:44", "8 h 31 m", "03:35", "12:28"]}, {"alt": 19.5, "b": [[0, 27.98], [27.98, 2.71], [30.69, 2.48], [33.17, 35.62], [68.79, 2.48], [71.27, 2.71], [73.98, 26.02]], "m": [[19.79, 34.24]], "n": "dark from 17:45 to 06:42 (nautical dusk to dawn); the moon is up from 05:50, 11% lit.", "noon": 50.91, "t": ["06:42", "07:21", "07:57", "12:13", "16:30", "17:06", "17:45", "8 h 32 m", "04:45", "12:57"]}, {"alt": 19.6, "b": [[0, 27.98], [27.98, 2.71], [30.69, 2.47], [33.16, 35.71], [68.87, 2.47], [71.34, 2.71], [74.05, 25.95]], "m": [[24.32, 32.32]], "n": "dark from 17:46 to 06:42 (nautical dusk to dawn); the moon is down all night.", "noon": 50.94, "t": ["06:42", "07:21", "07:57", "12:13", "16:31", "17:07", "17:46", "8 h 34 m", "05:50", "13:35"]}, {"alt": 19.7, "b": [[0, 27.97], [27.97, 2.71], [30.68, 2.47], [33.15, 35.79], [68.94, 2.47], [71.41, 2.7], [74.11, 25.89]], "m": [[28.36, 31.56]], "n": "", "noon": 50.97, "t": ["06:42", "07:21", "07:57", "12:13", "16:32", "17:08", "17:47", "8 h 35 m", "06:48", "14:22"]}], "Tacoma": [{"alt": 19.8, "b": [[0, 27.95], [27.95, 2.7], [30.65, 2.46], [33.11, 35.74], [68.85, 2.46], [71.31, 2.69], [74.0, 26.0]], "m": [[14.92, 37.18]], "n": "dark from 17:45 to 06:42 (nautical dusk to dawn); the moon is up from 04:43, 17% lit.", "noon": 50.91, "t": ["06:42", "07:21", "07:56", "12:13", "16:31", "17:06", "17:45", "8 h 34 m", "03:34", "12:30"]}, {"alt": 19.9, "b": [[0, 27.95], [27.95, 2.69], [30.64, 2.46], [33.1, 35.82], [68.92, 2.46], [71.38, 2.69], [74.07, 25.93]], "m": [[19.71, 34.47]], "n": "dark from 17:46 to 06:42 (nautical dusk to dawn); the moon is up from 05:48, 11% lit.", "noon": 50.94, "t": ["06:42", "07:21", "07:56", "12:13", "16:32", "17:07", "17:46", "8 h 35 m", "04:43", "13:00"]}, {"alt": 20.0, "b": [[0, 27.95], [27.95, 2.69], [30.64, 2.45], [33.09, 35.9], [68.99, 2.45], [71.44, 2.69], [74.13, 25.87]], "m": [[24.22, 32.59]], "n": "dark from 17:47 to 06:42 (nautical dusk to dawn); the moon is down all night.", "noon": 50.97, "t": ["06:42", "07:21", "07:56", "12:14", "16:33", "17:08", "17:47", "8 h 36 m", "05:48", "13:38"]}, {"alt": 20.1, "b": [[0, 27.95], [27.95, 2.68], [30.63, 2.45], [33.08, 35.99], [69.07, 2.45], [71.52, 2.68], [74.2, 25.8]], "m": [[28.25, 31.85]], "n": "", "noon": 51.0, "t": ["06:42", "07:21", "07:56", "12:14", "16:34", "17:09", "17:48", "8 h 38 m", "06:46", "14:25"]}], "Tofino": [{"alt": 17.9, "b": [[0, 29.22], [29.22, 2.81], [32.03, 2.59], [34.62, 34.65], [69.27, 2.58], [71.85, 2.81], [74.66, 25.34]], "m": [[16.45, 36.08]], "n": "dark from 17:55 to 07:00 (nautical dusk to dawn); the moon is up from 05:07, 17% lit.", "noon": 51.87, "t": ["07:00", "07:41", "08:18", "12:26", "16:37", "17:14", "17:55", "8 h 18 m", "03:56", "12:36"]}, {"alt": 18.0, "b": [[0, 29.22], [29.22, 2.81], [32.03, 2.58], [34.61, 34.73], [69.34, 2.58], [71.92, 2.81], [74.73, 25.27]], "m": [[21.37, 33.12]], "n": "dark from 17:56 to 07:00 (nautical dusk to dawn); the moon is up from 06:14, 11% lit.", "noon": 51.9, "t": ["07:00", "07:41", "08:18", "12:27", "16:38", "17:15", "17:56", "8 h 20 m", "05:07", "13:04"]}, {"alt": 18.1, "b": [[0, 29.22], [29.22, 2.8], [32.02, 2.58], [34.6, 34.82], [69.42, 2.57], [71.99, 2.8], [74.79, 25.21]], "m": [[25.98, 31.05]], "n": "dark from 17:57 to 07:00 (nautical dusk to dawn); the moon is down all night.", "noon": 51.93, "t": ["07:00", "07:41", "08:18", "12:27", "16:39", "17:16", "17:57", "8 h 21 m", "06:14", "13:41"]}, {"alt": 18.2, "b": [[0, 29.21], [29.21, 2.8], [32.01, 2.57], [34.58, 34.92], [69.5, 2.57], [72.07, 2.79], [74.86, 25.14]], "m": [[30.05, 30.24]], "n": "", "noon": 51.96, "t": ["07:00", "07:40", "08:17", "12:28", "16:40", "17:17", "17:58", "8 h 22 m", "07:12", "14:28"]}], "Victoria": [{"alt": 18.6, "b": [[0, 28.4], [28.4, 2.76], [31.16, 2.54], [33.7, 35.08], [68.78, 2.53], [71.31, 2.77], [74.08, 25.92]], "m": [[15.51, 36.52]], "n": "dark from 17:46 to 06:48 (nautical dusk to dawn); the moon is up from 04:53, 17% lit.", "noon": 51.17, "t": ["06:48", "07:28", "08:05", "12:16", "16:30", "17:06", "17:46", "8 h 25 m", "03:43", "12:29"]}, {"alt": 18.7, "b": [[0, 28.4], [28.4, 2.76], [31.16, 2.53], [33.69, 35.16], [68.85, 2.53], [71.38, 2.76], [74.14, 25.86]], "m": [[20.37, 33.66]], "n": "dark from 17:47 to 06:48 (nautical dusk to dawn); the moon is up from 05:59, 11% lit.", "noon": 51.2, "t": ["06:48", "07:28", "08:05", "12:17", "16:31", "17:07", "17:47", "8 h 26 m", "04:53", "12:58"]}, {"alt": 18.8, "b": [[0, 28.39], [28.39, 2.76], [31.15, 2.53], [33.68, 35.24], [68.92, 2.53], [71.45, 2.76], [74.21, 25.79]], "m": [[24.94, 31.67]], "n": "dark from 17:48 to 06:48 (nautical dusk to dawn); the moon is down all night.", "noon": 51.23, "t": ["06:48", "07:28", "08:04", "12:17", "16:32", "17:08", "17:48", "8 h 27 m", "05:59", "13:35"]}, {"alt": 18.9, "b": [[0, 28.39], [28.39, 2.75], [31.14, 2.53], [33.67, 35.33], [69.0, 2.52], [71.52, 2.75], [74.27, 25.73]], "m": [[29.0, 30.88]], "n": "", "noon": 51.26, "t": ["06:48", "07:28", "08:04", "12:18", "16:33", "17:09", "17:49", "8 h 28 m", "06:57", "14:22"]}], "Westport": [{"alt": 20.1, "b": [[0, 28.36], [28.36, 2.67], [31.03, 2.44], [33.47, 35.94], [69.41, 2.44], [71.85, 2.67], [74.52, 25.48]], "m": [[15.31, 37.36]], "n": "dark from 17:53 to 06:48 (nautical dusk to dawn); the moon is up from 04:49, 17% lit.", "noon": 51.37, "t": ["06:48", "07:26", "08:02", "12:19", "16:39", "17:14", "17:53", "8 h 37 m", "03:40", "12:38"]}, {"alt": 20.2, "b": [[0, 28.36], [28.36, 2.67], [31.03, 2.44], [33.47, 36.01], [69.48, 2.43], [71.91, 2.67], [74.58, 25.42]], "m": [[20.08, 34.69]], "n": "dark from 17:53 to 06:48 (nautical dusk to dawn); the moon is up from 05:53, 11% lit.", "noon": 51.4, "t": ["06:48", "07:26", "08:01", "12:20", "16:40", "17:15", "17:53", "8 h 38 m", "04:49", "13:08"]}, {"alt": 20.3, "b": [[0, 28.36], [28.36, 2.67], [31.03, 2.43], [33.46, 36.09], [69.55, 2.43], [71.98, 2.66], [74.64, 25.36]], "m": [[24.57, 32.85]], "n": "dark from 17:54 to 06:48 (nautical dusk to dawn); the moon is down all night.", "noon": 51.43, "t": ["06:48", "07:26", "08:01", "12:20", "16:41", "17:16", "17:54", "8 h 39 m", "05:53", "13:46"]}, {"alt": 20.4, "b": [[0, 28.36], [28.36, 2.66], [31.02, 2.43], [33.45, 36.17], [69.62, 2.43], [72.05, 2.66], [74.71, 25.29]], "m": [[28.59, 32.12]], "n": "", "noon": 51.46, "t": ["06:48", "07:26", "08:01", "12:21", "16:42", "17:17", "17:55", "8 h 40 m", "06:51", "14:34"]}]}</script>
+  <script>
+  /* the page is read after midnight too: show three days from the reader's Pacific date, and mark the time */
+  (function(){
+    var s=document.getElementById('home-sky');
+    function p(o){return new Intl.DateTimeFormat('en-CA',Object.assign({timeZone:'America/Los_Angeles',hourCycle:'h23'},o)).format(new Date());}
+    function set(){
+      var today=p({year:'numeric',month:'2-digit',day:'2-digit'}),hm=p({hour:'2-digit',minute:'2-digit'}).split(':'),at=(+hm[0]*60+ +hm[1])/14.4;
+      var rows=[].slice.call(s.querySelectorAll('tr')),bars=[].slice.call(s.querySelectorAll('.sk-day')),i=bars.findIndex(function(b){return b.dataset.day===today;});if(i<0)return;
+      rows.forEach(function(r){[].slice.call(r.cells,1).forEach(function(c,j){c.hidden=j<i||j>=i+3;c.classList.toggle('sk-today',j===i);});});
+      bars.forEach(function(b,j){b.hidden=j<i||j>i+1;var n=b.querySelector('.sk-now');n.hidden=j!==i;n.style.left=at+'%';});document.getElementById('sk-nowkey').hidden=false;
+      /* before dawn, the night the reader is in is still yesterday's */
+      var D=P[sel.value],k=i>0&&hm.join(':')<(D[i].t[0]||'')?i-1:i,line=document.querySelector('.sk-night');line.hidden=!D[k].n;
+      document.getElementById('sk-night').textContent=D[k].n;document.getElementById('sk-nightof').textContent='Night of '+rows[0].cells[k+1].textContent+':';
+    }
+    var P=JSON.parse(document.getElementById('sk-data').textContent),sel=document.getElementById('sk-place'),KEY='home-sky-place';
+    function lay(el,q){el.style.left=q[0]+'%';el.style.width=q[1]+'%';}
+    function place(){
+      var D=P[sel.value];
+      [].forEach.call(s.querySelectorAll('tr[data-r]'),function(r,i){D.forEach(function(d,j){var c=r.cells[j+1];c.textContent=d.t[i]||'none';if(i===3){var a=document.createElement('small');a.textContent=d.alt.toFixed(1)+'° high';c.appendChild(a);}});});
+      [].forEach.call(s.querySelectorAll('.sk-day'),function(b,j){
+        [].forEach.call(b.querySelectorAll('.sk-bar i'),function(el,i){lay(el,D[j].b[i]);});
+        var rs=b.querySelectorAll('.sk-rs span'),y=D[j].b[3];if(y){rs[0].style.left=y[0]+'%';rs[1].style.left=(y[0]+y[1])+'%';}rs[0].textContent=D[j].t[2]||'';rs[1].textContent=D[j].t[4]||'';
+        b.querySelector('.sk-lan').style.left=D[j].noon+'%';
+        var m=b.querySelector('.sk-moon');m.textContent='';D[j].m.forEach(function(q){var el=document.createElement('i');lay(el,q);m.appendChild(el);});});
+    }
+    try{var was=localStorage.getItem(KEY);if(was&&P[was]&&was!==sel.value)sel.value=was;}catch(e){}
+    sel.addEventListener('change',function(){place();set();try{localStorage.setItem(KEY,sel.value);}catch(e){}});place();
+    set();setInterval(set,60000);
+  })();
+  </script>
+</section>
+
+<section id="home-charts">
+  <h2>The Pacific</h2>
+  <p class="muted">Ocean Prediction Center charts, now to 96 hours ahead. Step through the times with the buttons, the arrow keys or a swipe;
+    <b>All charts</b> shows the whole table.</p>
+<div class="tablewrap opc-wrap">
+<table class="matrix opc-matrix" data-view="panes" data-key="opc-view-home">
+  <colgroup><col style="width:12.5%"><col class="lead"><col class="lead"><col class="lead"><col class="lead"><col class="lead"></colgroup>
+  <thead><tr><th style="min-width:140px">Product</th>
+<th>Latest</th><th>24 h</th><th>48 h</th><th>72 h</th><th>96 h</th></tr></thead>
+  <tbody>
+    <tr>
+      <th style="text-align:left" data-name="Surface">Surface Analysis / Forecast<a class="src" href="https://ocean.weather.gov/Pac_tab.php" target="_blank" rel="noopener">source</a>
+<small class="opc-run">forecasts from the 00Z Sat 02 Jan run</small></th>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pacsfcf00/image_2027010212.gif" target="_blank" rel="noopener"><img src="assets/opc_surface_analysis_latest.gif?v=aafc6d7553" alt="Surface Analysis / Forecast Latest" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-02T12:00:00+00:00">
+<div>Valid <b>Sat 02 Jan 04:00 PST</b> <span class="muted">12Z</span></div><div class="muted">Issued 15:12Z,
+              <span class="u-age" data-since="2027-01-02T15:12:00+00:00" data-suffix="ago">30 min ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T20:30:00+00:00" data-out="2027-01-02T22:00:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pacsfcf00&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pacsfcf24/image_2027010200.gif" target="_blank" rel="noopener"><img src="assets/opc_surface_analysis_24h.gif?v=afa24ea9cf" alt="Surface Analysis / Forecast 24 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-03T00:00:00+00:00">
+<div>Valid <b>Sat 02 Jan 16:00 PST</b> <span class="muted">00Z</span></div><div class="muted">Issued 07:26Z,
+              <span class="u-age" data-since="2027-01-02T07:26:00+00:00" data-suffix="ago">8 h 12 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T17:00:00+00:00" data-out="2027-01-02T20:00:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pacsfcf24&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-03T00:00:00+00:00" hidden>Its valid time has passed.</div>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pacsfcf48/image_2027010200.gif" target="_blank" rel="noopener"><img src="assets/opc_surface_analysis_48h.gif?v=0e3d9c2f64" alt="Surface Analysis / Forecast 48 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-04T00:00:00+00:00">
+<div>Valid <b>Sun 03 Jan 16:00 PST</b> <span class="muted">00Z</span></div><div class="muted">Issued 05:21Z,
+              <span class="u-age" data-since="2027-01-02T05:21:00+00:00" data-suffix="ago">10 h 18 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T17:30:00+00:00" data-out="2027-01-02T22:00:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pacsfcf48&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-04T00:00:00+00:00" hidden>Its valid time has passed.</div>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pacsfcf72/image_2027010112.gif" target="_blank" rel="noopener"><img src="assets/opc_surface_analysis_72h.gif?v=653c3dd653" alt="Surface Analysis / Forecast 72 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-04T12:00:00+00:00">
+<div>Valid <b>Mon 04 Jan 04:00 PST</b> <span class="muted">12Z</span></div><div class="muted">Issued 17:44Z,
+              <span class="u-age" data-since="2027-01-01T17:44:00+00:00" data-suffix="ago">21 h 54 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T17:30:00+00:00" data-out="2027-01-02T22:30:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pacsfcf72&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-04T12:00:00+00:00" hidden>Its valid time has passed.</div><div class="muted">From the 12Z Fri 01 Jan run: OPC draws this chart once a day.</div>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pacsfcf96/image_2027010112.gif" target="_blank" rel="noopener"><img src="assets/opc_surface_analysis_96h.gif?v=bf1406dc7b" alt="Surface Analysis / Forecast 96 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-05T12:00:00+00:00">
+<div>Valid <b>Tue 05 Jan 04:00 PST</b> <span class="muted">12Z</span></div><div class="muted">Issued 14:09Z,
+              <span class="u-age" data-since="2027-01-01T14:09:00+00:00" data-suffix="ago">25 h 30 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T14:30:00+00:00" data-out="2027-01-02T19:00:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pacsfcf96&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-05T12:00:00+00:00" hidden>Its valid time has passed.</div><div class="muted">From the 12Z Fri 01 Jan run: OPC draws this chart once a day.</div>          </div>
+      </td>
+    </tr>
+    <tr>
+      <th style="text-align:left" data-name="500 mb">500 mb<a class="src" href="https://ocean.weather.gov/Pac_tab.php" target="_blank" rel="noopener">source</a>
+<small class="opc-run">forecasts from the 00Z Sat 02 Jan run</small></th>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pac500f00/image_2027010212.gif" target="_blank" rel="noopener"><img src="assets/opc_500mb_latest.gif?v=b8e215a0ee" alt="500 mb Latest" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-02T12:00:00+00:00">
+<div>Valid <b>Sat 02 Jan 04:00 PST</b> <span class="muted">12Z</span></div><div class="muted">Issued 14:15Z,
+              <span class="u-age" data-since="2027-01-02T14:15:00+00:00" data-suffix="ago">84 min ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-03T02:00:00+00:00" data-out="2027-01-03T02:30:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pac500f00&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pac500f24/image_2027010200.gif" target="_blank" rel="noopener"><img src="assets/opc_500mb_24h.gif?v=9daae8ca23" alt="500 mb 24 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-03T00:00:00+00:00">
+<div>Valid <b>Sat 02 Jan 16:00 PST</b> <span class="muted">00Z</span></div><div class="muted">Issued 05:28Z,
+              <span class="u-age" data-since="2027-01-02T05:28:00+00:00" data-suffix="ago">10 h 12 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T17:00:00+00:00" data-out="2027-01-02T18:00:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pac500f24&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-03T00:00:00+00:00" hidden>Its valid time has passed.</div>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pac500f48/image_2027010200.gif" target="_blank" rel="noopener"><img src="assets/opc_500mb_48h.gif?v=4751f82412" alt="500 mb 48 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-04T00:00:00+00:00">
+<div>Valid <b>Sun 03 Jan 16:00 PST</b> <span class="muted">00Z</span></div><div class="muted">Issued 05:29Z,
+              <span class="u-age" data-since="2027-01-02T05:29:00+00:00" data-suffix="ago">10 h 12 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T17:00:00+00:00" data-out="2027-01-02T18:00:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pac500f48&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-04T00:00:00+00:00" hidden>Its valid time has passed.</div>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pac500f72/image_2027010112.gif" target="_blank" rel="noopener"><img src="assets/opc_500mb_72h.gif?v=bd32cc1260" alt="500 mb 72 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-04T12:00:00+00:00">
+<div>Valid <b>Mon 04 Jan 04:00 PST</b> <span class="muted">12Z</span></div><div class="muted">Issued 17:30Z,
+              <span class="u-age" data-since="2027-01-01T17:30:00+00:00" data-suffix="ago">22 h 12 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T17:00:00+00:00" data-out="2027-01-02T18:00:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pac500f72&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-04T12:00:00+00:00" hidden>Its valid time has passed.</div><div class="muted">From the 12Z Fri 01 Jan run: OPC draws this chart once a day.</div>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pac500f96/image_2027010112.gif" target="_blank" rel="noopener"><img src="assets/opc_500mb_96h.gif?v=21ff61fc88" alt="500 mb 96 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-05T12:00:00+00:00">
+<div>Valid <b>Tue 05 Jan 04:00 PST</b> <span class="muted">12Z</span></div><div class="muted">Issued 17:30Z,
+              <span class="u-age" data-since="2027-01-01T17:30:00+00:00" data-suffix="ago">22 h 12 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T17:00:00+00:00" data-out="2027-01-02T18:00:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pac500f96&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-05T12:00:00+00:00" hidden>Its valid time has passed.</div><div class="muted">From the 12Z Fri 01 Jan run: OPC draws this chart once a day.</div>          </div>
+      </td>
+    </tr>
+    <tr>
+      <th style="text-align:left" data-name="Wind / wave">Wind / Wave<a class="src" href="https://ocean.weather.gov/Pac_tab.php" target="_blank" rel="noopener">source</a>
+<small class="opc-run">forecasts from the 00Z Sat 02 Jan run</small></th>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pacwwf00/image_2027010212.gif" target="_blank" rel="noopener"><img src="assets/opc_wind_wave_latest.gif?v=0b72734d11" alt="Wind / Wave Latest" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-02T12:00:00+00:00">
+<div>Valid <b>Sat 02 Jan 04:00 PST</b> <span class="muted">12Z</span></div><div class="muted">Issued 13:24Z,
+              <span class="u-age" data-since="2027-01-02T13:24:15+00:00" data-suffix="ago">2 h 18 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-03T01:00:00+00:00" data-out="2027-01-03T03:30:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pacwwf00&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pacwwf24/image_2027010200.gif" target="_blank" rel="noopener"><img src="assets/opc_wind_wave_24h.gif?v=3f8976134b" alt="Wind / Wave 24 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-03T00:00:00+00:00">
+<div>Valid <b>Sat 02 Jan 16:00 PST</b> <span class="muted">00Z</span></div><div class="muted">Issued 07:54Z,
+              <span class="u-age" data-since="2027-01-02T07:54:00+00:00" data-suffix="ago">7 h 48 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T16:30:00+00:00" data-out="2027-01-02T21:00:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pacwwf24&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-03T00:00:00+00:00" hidden>Its valid time has passed.</div>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pacwwf48/image_2027010200.gif" target="_blank" rel="noopener"><img src="assets/opc_wind_wave_48h.gif?v=1699922d8c" alt="Wind / Wave 48 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-04T00:00:00+00:00">
+<div>Valid <b>Sun 03 Jan 16:00 PST</b> <span class="muted">00Z</span></div><div class="muted">Issued 05:35Z,
+              <span class="u-age" data-since="2027-01-02T05:35:00+00:00" data-suffix="ago">10 h 06 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T17:30:00+00:00" data-out="2027-01-02T20:30:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pacwwf48&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-04T00:00:00+00:00" hidden>Its valid time has passed.</div>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pacwwf72/image_2027010112.gif" target="_blank" rel="noopener"><img src="assets/opc_wind_wave_72h.gif?v=a2f8fd3658" alt="Wind / Wave 72 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-04T12:00:00+00:00">
+<div>Valid <b>Mon 04 Jan 04:00 PST</b> <span class="muted">12Z</span></div><div class="muted">Issued 19:13Z,
+              <span class="u-age" data-since="2027-01-01T19:13:00+00:00" data-suffix="ago">20 h 30 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T18:00:00+00:00" data-out="2027-01-02T23:00:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pacwwf72&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-04T12:00:00+00:00" hidden>Its valid time has passed.</div><div class="muted">From the 12Z Fri 01 Jan run: OPC draws this chart once a day.</div>          </div>
+      </td>
+      <td class="opc-cell st-current">
+          <a href="https://ocean.weather.gov/Loops/pacwwf96/image_2027010112.gif" target="_blank" rel="noopener"><img src="assets/opc_wind_wave_96h.gif?v=b3711176f6" alt="Wind / Wave 96 h" loading="lazy"></a>
+          <div class="opc-meta" data-vt="2027-01-05T12:00:00+00:00">
+<div>Valid <b>Tue 05 Jan 04:00 PST</b> <span class="muted">12Z</span></div><div class="muted">Issued 15:42Z,
+              <span class="u-age" data-since="2027-01-01T15:42:00+00:00" data-suffix="ago">24 h 00 m ago</span></div>            <span class="pstate" data-state="current" data-due="2027-01-02T14:30:00+00:00" data-out="2027-01-02T19:30:00+00:00">newest issued</span>
+<a class="opc-newer" href="https://ocean.weather.gov/Loops/index.php?category=pacific&product=pacwwf96&days=10&loop=0" target="_blank" rel="noopener" hidden>see it at OPC</a><div class="opc-flag" data-passed="2027-01-05T12:00:00+00:00" hidden>Its valid time has passed.</div><div class="muted">From the 12Z Fri 01 Jan run: OPC draws this chart once a day.</div>          </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<script src="assets/opc_panes.js?v=6662f86ecf"></script></section>
+
+<section id="home-all" class="home-dir">
+  <h2><a href="briefing.html">Full briefing</a> <small>one long page, by section</small></h2>
+  <div class="home-cols c4">    <div><h3>The forecast</h3><ul><li><a href="briefing.html#zones">Marine zones</a></li><li><a href="briefing.html#zonetable">Zone comparison table</a></li><li><a href="briefing.html#models">Model maps: wind and fog</a></li><li><a href="briefing.html#refcpair">Simulated radar</a></li><li><a href="briefing.html#lightning">Lightning</a></li></ul></div>    <div><h3>The big picture</h3><ul><li><a href="briefing.html#synoptic">Synoptic charts</a></li><li><a href="briefing.html#regional">Regional discussion</a></li><li><a href="briefing.html#pnwww">PNW Weather Watch</a></li><li><a href="briefing.html#blogs">Local blogs</a></li></ul></div>    <div><h3>Measured</h3><ul><li><a href="briefing.html#wind">Observed wind</a></li><li><a href="briefing.html#gradient">Pressure gradients</a></li><li><a href="briefing.html#sst">Water temperature</a></li></ul></div>    <div><h3>Water and sky</h3><ul><li><a href="briefing.html#currents">Tidal currents</a></li><li><a href="briefing.html#currentmap">Current maps</a></li><li><a href="briefing.html#sun">Sun and moon</a></li><li><a href="briefing.html#sources">Sources</a></li></ul></div></div>
+</section>
+<section class="home-dir">
+  <h2>More pages</h2>
+  <div class="home-cols c3">    <div><h3>Going sailing</h3><ul><li><a href="water.html#crossings">Wind along the crossings</a><small>Point by point on six routes, every three hours, by two models</small></li><li><a href="water.html">On the water</a><small>Wind against current, measured seas, water level against the tide tables</small></li><li><a href="shilshole.html">Shilshole Bay</a><small>Daysailing from Kingston to Elliott Bay</small></li><li><a href="vi.html">Vancouver Island</a><small>Forecasts, seas and swell, readings and planning for a trip round the island</small></li><li><a href="vi_guide.html">Vancouver Island guide</a><small>When to go, reading the sea and the fronts, and each leg, with tools to try</small></li><li><a href="compare.html">Model comparison</a><small>The model wind and fog maps side by side, for a phone too</small></li><li><a href="sea.html">Text version</a><small>The briefing as text, for a weak signal at sea</small></li></ul></div>    <div><h3>Explained by AI</h3><ul><li><a href="ai.html#ai">AI discussion</a><small>Synoptic to local, the waters and the week</small></li><li><a href="ai.html#timeline">Synoptic timeline</a><small>The week's weather systems on one clock</small></li><li><a href="ai.html#similar">Similar set-ups</a><small>The closest past cases and what happened</small></li><li><a href="ai.html#recent">The last few days</a><small>How the forecast moved and how it did</small></li><li><a href="listen/">Listen</a><small>The briefing as audio, read by AI voices</small></li></ul></div>    <div><h3>Looking back, and learning</h3><ul><li><a href="verify.html">Verification</a><small>How the wind forecasts turned out at the stations</small></li><li><a href="wind_history.html">Wind history</a><small>Measured wind at the stations, hour by hour since 2016</small></li><li><a href="timeline.html">Timeline archive</a><small>Every published timeline, checked against what happened</small></li><li><a href="guide.html">Field guide</a><small>How to read all this, and the region's weather set-ups</small></li><li><a href="guide.html#glossary">Glossary</a><small>The terms used here, in plain words</small></li><li><a href="guide.html#how-it-works">How this site works</a><small>Data, methods, the AI's part and their limits</small></li></ul></div></div>
+</section>
+<section class="home-dir">
+  <h2>Other sites</h2>
+  <p class="home-rel"><a href="https://fp-sea.github.io/sea-state-explorer-live/northwest.html" target="_blank" rel="noopener">Sea State Explorer</a><a href="https://fp-sea.github.io/opc-sa-reconstruct-live/" target="_blank" rel="noopener">OPC Surface Analysis reconstruction</a><a href="https://fp-sea.github.io/lake-union-briefing-live/" target="_blank" rel="noopener">Lake Union and Portage Bay</a><a href="https://fp-sea.github.io/alenuihaha-briefing-live/" target="_blank" rel="noopener">Alenuihaha Channel weather</a></p>
+</section></div>
+<script src="assets/times.js?v=6662f86ecf"></script>
+<script src="assets/ui.js?v=6662f86ecf"></script>
+</body>
+</html>
